@@ -100,6 +100,8 @@
       ],
       "sameAs": [
         "https://www.facebook.com/klinikhijraadungun/",
+        "https://www.instagram.com/klinikhijraadungun/",
+        "https://www.tiktok.com/@klinikhijraadungun",
         "https://hijraagroup.com/cawangan/dungun/"
       ],
       "medicalSpecialty": ["Emergency", "PrimaryCare", "Radiography"],
@@ -527,6 +529,41 @@ ul{margin:0;padding:0;list-style:none}
 .cc-actions .btn,.loc-actions .btn,.ask-cta .btn,.sheet-cta .btn{white-space:normal;text-align:center}
 @media(max-width:359px){.cc-actions,.loc-actions,.ask-cta,.sheet-cta{grid-template-columns:1fr}.mbar{gap:6px;padding-left:8px;padding-right:8px}.mbar a{font-size:.7rem}.mbar .mbar-chat{font-size:.92rem;gap:7px}}
 
+/* gallery & videos (photos and TikToks from the clinic's own social pages) */
+.team-photo{margin:32px auto 0;max-width:990px;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.team-photo img{display:block;width:100%;height:auto;aspect-ratio:990/385;object-fit:cover}
+.team-photo figcaption,.gal figcaption{padding:12px 16px;font-size:.88rem;font-weight:600;color:var(--body)}
+.gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:990px;margin:14px auto 0}
+@media(min-width:768px){.gal-grid{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}}
+.team-photo + .gal-grid{margin-top:16px}
+.gal{margin:0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.gal figcaption{padding:10px 12px;font-size:.8rem;line-height:1.35}
+@media(min-width:768px){.gal figcaption{padding:12px 14px;font-size:.86rem}}
+.follow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:26px}
+.follow .chip .ic{width:16px;height:16px;color:var(--brand)}
+.follow .chip:hover{border-color:var(--brand-200);color:var(--brand)}
+.vid-grid{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:14px;margin:32px -20px 0;padding:0 20px 6px;scroll-padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.vid-grid::-webkit-scrollbar{display:none}
+@media(min-width:600px){.vid-grid{grid-auto-columns:38%}}
+@media(min-width:768px){.vid-grid{margin:32px -32px 0;padding:0 32px 6px;scroll-padding:0 32px}}
+@media(min-width:960px){.vid-grid{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);margin:32px 0 0;padding:0;overflow:visible}}
+@media(min-width:960px){.vid-grid:not(.v6){max-width:760px;margin-left:auto;margin-right:auto}}
+@media(min-width:1180px){.vid-grid.v6{grid-template-columns:repeat(6,1fr)}}
+.vid{margin:0;scroll-snap-align:start}
+.vid-play,.vid video{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--navy);border:0;object-fit:cover}
+.vid-play img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.vid-play:hover img{transform:scale(1.03)}
+.vid-play::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,20,55,.45))}
+.vid-btn{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-items:center;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--brand);box-shadow:0 10px 26px -8px rgba(11,20,55,.6);transition:transform .2s}
+.vid-play:hover .vid-btn{transform:scale(1.08)}
+.vid-btn .ic{width:26px;height:26px;margin-left:3px}
+.vid figcaption{margin-top:10px;font-size:.88rem;font-weight:700;color:var(--navy);line-height:1.35}
+.vid-tt{display:inline-flex;align-items:center;gap:3px;margin-left:2px;font-size:.76rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.vid-tt .ic{width:12px;height:12px}
+.vid-tt:hover{color:var(--brand)}
+.vid-more{margin-top:26px;text-align:center}
+
 /* reveal on scroll (only when JavaScript runs; the page reads fine without it) */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 70ms)}
 .js .rv.in{opacity:1;transform:none}
@@ -564,7 +601,7 @@ ul{margin:0;padding:0;list-style:none}
 </head>
 <body>
 <a class="skip" href="#main"><span data-en="Skip to content">Langkau ke kandungan</span></a>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 22 2l-9 19-2-8-8-2z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-badge" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.93 4.93.71.71"/><path d="M12 12v6"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol><symbol id="i-shieldplus" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12h6"/><path d="M12 9v6"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol><symbol id="i-hospital" viewBox="0 0 24 24"><path d="M12 6v4"/><path d="M14 14h-4"/><path d="M14 18h-4"/><path d="M14 8h-4"/><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.48 3.5a.56.56 0 0 1 1.04 0l2.12 5.11a.56.56 0 0 0 .48.35l5.52.44a.56.56 0 0 1 .32.99l-4.2 3.6a.56.56 0 0 0-.19.56l1.29 5.38a.56.56 0 0 1-.84.61l-4.72-2.88a.56.56 0 0 0-.59 0l-4.72 2.88a.56.56 0 0 1-.84-.61l1.28-5.38a.56.56 0 0 0-.18-.56l-4.2-3.6a.56.56 0 0 1 .32-.99l5.52-.44a.56.56 0 0 0 .48-.35z"/></symbol><symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 2.5c-5.2 0-9.4 4-9.4 8.9 0 1.8.6 3.5 1.6 4.9L3.2 21l4.8-1.5c1.2.6 2.6 1 4 1 5.2 0 9.4-4 9.4-8.9S17.2 2.5 12 2.5z"/><path fill="currentColor" stroke="none" d="M10.9 7.5h2.2v2.8h2.8v2.2h-2.8v2.8h-2.2v-2.8H8.1v-2.2h2.8z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11 22 2l-9 19-2-8-8-2z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-badge" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.93 4.93.71.71"/><path d="M12 12v6"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol><symbol id="i-shieldplus" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12h6"/><path d="M12 9v6"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-syringe" viewBox="0 0 24 24"><path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol><symbol id="i-hospital" viewBox="0 0 24 24"><path d="M12 6v4"/><path d="M14 14h-4"/><path d="M14 18h-4"/><path d="M14 8h-4"/><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11.48 3.5a.56.56 0 0 1 1.04 0l2.12 5.11a.56.56 0 0 0 .48.35l5.52.44a.56.56 0 0 1 .32.99l-4.2 3.6a.56.56 0 0 0-.19.56l1.29 5.38a.56.56 0 0 1-.84.61l-4.72-2.88a.56.56 0 0 0-.59 0l-4.72 2.88a.56.56 0 0 1-.84-.61l1.28-5.38a.56.56 0 0 0-.18-.56l-4.2-3.6a.56.56 0 0 1 .32-.99l5.52-.44a.56.56 0 0 0 .48-.35z"/></symbol><symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol><symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 3v12a4 4 0 1 1-4-4"/><path d="M14 3a5 5 0 0 0 5 5"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 2.5c-5.2 0-9.4 4-9.4 8.9 0 1.8.6 3.5 1.6 4.9L3.2 21l4.8-1.5c1.2.6 2.6 1 4 1 5.2 0 9.4-4 9.4-8.9S17.2 2.5 12 2.5z"/><path fill="currentColor" stroke="none" d="M10.9 7.5h2.2v2.8h2.8v2.2h-2.8v2.8h-2.2v-2.8H8.1v-2.2h2.8z"/></symbol></svg>
 
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
@@ -572,6 +609,7 @@ ul{margin:0;padding:0;list-style:none}
     <nav class="nav" aria-label="Utama">
       <a href="#services" data-en="Services">Perkhidmatan</a>
       <a href="#doctors" data-en="Doctors">Doktor</a>
+      <a href="#gallery" data-en="Gallery">Galeri</a>
       <a href="#panels" data-en="Panels">Panel</a>
       <a href="#faq" data-en="FAQ">Soalan Lazim</a>
       <a href="#location" data-en="Location">Lokasi</a>
@@ -590,6 +628,7 @@ ul{margin:0;padding:0;list-style:none}
     <a class="sheet-link" href="#about"><span data-en="About">Tentang</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="sheet-link" href="#services"><span data-en="Services">Perkhidmatan</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="sheet-link" href="#doctors"><span data-en="Doctors">Doktor</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="sheet-link" href="#gallery"><span data-en="Gallery">Galeri</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="sheet-link" href="#panels"><span data-en="Panels">Panel</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="sheet-link" href="#faq"><span data-en="FAQ">Soalan Lazim</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="sheet-link" href="#location"><span data-en="Location">Lokasi</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -805,6 +844,109 @@ ul{margin:0;padding:0;list-style:none}
   </div>
 </section>
 
+<!-- ═══ GALLERY ═══ -->
+<section class="sec sec-soft" id="gallery">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow" data-en="Gallery">Galeri</span>
+      <h2 class="h2" data-en="Behind the scenes at Hijraa">Di sebalik tabir Hijraa</h2>
+      <p class="intro" data-en="Our team keeps training, and gets out into the community around Dungun and Paka.">Pasukan kami sentiasa berlatih, dan turun ke komuniti di sekitar Dungun dan Paka.</p>
+    </div>
+    <figure class="team-photo rv">
+      <img src="media/team.webp" width="990" height="385" loading="lazy" decoding="async" alt="Pasukan Klinik Hijraa Dungun &amp; Paka" />
+      <figcaption data-en="The Hijraa Dungun &amp; Paka team — year-end gathering, December 2026">Pasukan Hijraa Dungun &amp; Paka — jamuan akhir tahun, Disember 2026</figcaption>
+    </figure>
+    <div class="gal-grid">
+      <figure class="gal rv" style="--d:0">
+        <img src="media/g-osce.webp" width="576" height="690" loading="lazy" decoding="async" alt="Latihan kompetensi staf (OSCE)" />
+        <figcaption data-en="Staff competency training (OSCE)">Latihan kompetensi staf (OSCE)</figcaption>
+      </figure>
+      <figure class="gal rv" style="--d:1">
+        <img src="media/g-latihan.webp" width="576" height="690" loading="lazy" decoding="async" alt="Doktor &amp; jururawat berlatih prosedur bersama" />
+        <figcaption data-en="Doctors and nurses practising procedures together">Doktor &amp; jururawat berlatih prosedur bersama</figcaption>
+      </figure>
+      <figure class="gal rv" style="--d:2">
+        <img src="media/g-doktor.webp" width="576" height="690" loading="lazy" decoding="async" alt="Doktor kami, sedia membantu 24 jam" />
+        <figcaption data-en="Our doctors, here for you 24 hours">Doktor kami, sedia membantu 24 jam</figcaption>
+      </figure>
+      <figure class="gal rv" style="--d:0">
+        <img src="media/g-vaksin.webp" width="576" height="690" loading="lazy" decoding="async" alt="Program vaksinasi influenza, SMK Tengku Intan Zaharah, Dungun" />
+        <figcaption data-en="Flu vaccination programme, SMK Tengku Intan Zaharah, Dungun">Program vaksinasi influenza, SMK Tengku Intan Zaharah, Dungun</figcaption>
+      </figure>
+      <figure class="gal rv" style="--d:1">
+        <img src="media/g-saringan.webp" width="576" height="690" loading="lazy" decoding="async" alt="Saringan kesihatan, Hari Diabetes Sedunia 2026, Dungun" />
+        <figcaption data-en="Health screening, World Diabetes Day 2026, Dungun">Saringan kesihatan, Hari Diabetes Sedunia 2026, Dungun</figcaption>
+      </figure>
+      <figure class="gal rv" style="--d:2">
+        <img src="media/g-sunat.webp" width="576" height="690" loading="lazy" decoding="async" alt="Program Jom Sunat Cuti Sekolah 2026" />
+        <figcaption data-en="School-holiday circumcision programme 2026">Program Jom Sunat Cuti Sekolah 2026</figcaption>
+      </figure>
+    </div>
+    <div class="follow rv">
+      <span class="also-l" data-en="Follow us:">Ikuti kami:</span>
+      <a class="chip" href="https://www.facebook.com/klinikhijraadungun/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a>
+      <a class="chip" href="https://www.instagram.com/klinikhijraadungun/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a>
+      <a class="chip" href="https://www.tiktok.com/@klinikhijraadungun" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VIDEO ═══ -->
+<section class="sec" id="video">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow" data-en="Videos">Video</span>
+      <h2 class="h2" data-en="Watch on TikTok">Tonton di TikTok</h2>
+      <p class="intro" data-en="See our clinic and care for yourself.">Lihat sendiri suasana dan rawatan di klinik kami.</p>
+    </div>
+    <div class="vid-grid v6">
+      <figure class="vid rv" style="--d:0">
+        <a class="vid-play" href="https://www.tiktok.com/@klinikhijraadungun/video/7685234044900019474" target="_blank" rel="noopener" data-v="media/v-7685234044900019474.mp4" aria-label="Main video: Perkhidmatan apa ada di klinik?">
+          <img src="media/v-7685234044900019474.webp" width="360" height="640" loading="lazy" decoding="async" alt="Perkhidmatan apa ada di klinik?" />
+          <span class="vid-btn" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </a>
+        <figcaption><span data-en="What can you get done at the clinic?">Perkhidmatan apa ada di klinik?</span> <a class="vid-tt" href="https://www.tiktok.com/@klinikhijraadungun/video/7685234044900019474" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></figcaption>
+      </figure>
+      <figure class="vid rv" style="--d:1">
+        <a class="vid-play" href="https://www.tiktok.com/@klinikhijraadungun/video/7463034943728340242" target="_blank" rel="noopener" data-v="media/v-7463034943728340242.mp4" aria-label="Main video: Khatan tanpa takut — 2 juta tontonan">
+          <img src="media/v-7463034943728340242.webp" width="360" height="640" loading="lazy" decoding="async" alt="Khatan tanpa takut — 2 juta tontonan" />
+          <span class="vid-btn" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </a>
+        <figcaption><span data-en="Fear-free circumcision — 2 million views">Khatan tanpa takut — 2 juta tontonan</span> <a class="vid-tt" href="https://www.tiktok.com/@klinikhijraadungun/video/7463034943728340242" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></figcaption>
+      </figure>
+      <figure class="vid rv" style="--d:2">
+        <a class="vid-play" href="https://www.tiktok.com/@klinikhijraadungun/video/7717602359664184584" target="_blank" rel="noopener" data-v="media/v-7717602359664184584.mp4" aria-label="Main video: Jom Sunat Cuti Sekolah 2026">
+          <img src="media/v-7717602359664184584.webp" width="360" height="640" loading="lazy" decoding="async" alt="Jom Sunat Cuti Sekolah 2026" />
+          <span class="vid-btn" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </a>
+        <figcaption><span data-en="School-holiday circumcision 2026">Jom Sunat Cuti Sekolah 2026</span> <a class="vid-tt" href="https://www.tiktok.com/@klinikhijraadungun/video/7717602359664184584" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></figcaption>
+      </figure>
+      <figure class="vid rv" style="--d:3">
+        <a class="vid-play" href="https://www.tiktok.com/@klinikhijraadungun/video/7684939487054466322" target="_blank" rel="noopener" data-v="media/v-7684939487054466322.mp4" aria-label="Main video: Medical checkup untuk belajar &amp; bekerja">
+          <img src="media/v-7684939487054466322.webp" width="360" height="640" loading="lazy" decoding="async" alt="Medical checkup untuk belajar &amp; bekerja" />
+          <span class="vid-btn" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </a>
+        <figcaption><span data-en="Medical check-ups for study &amp; work">Medical checkup untuk belajar &amp; bekerja</span> <a class="vid-tt" href="https://www.tiktok.com/@klinikhijraadungun/video/7684939487054466322" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></figcaption>
+      </figure>
+      <figure class="vid rv" style="--d:0">
+        <a class="vid-play" href="https://www.tiktok.com/@klinikhijraadungun/video/7700487418578734357" target="_blank" rel="noopener" data-v="media/v-7700487418578734357.mp4" aria-label="Main video: Program vaksinasi di sekolah">
+          <img src="media/v-7700487418578734357.webp" width="360" height="640" loading="lazy" decoding="async" alt="Program vaksinasi di sekolah" />
+          <span class="vid-btn" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </a>
+        <figcaption><span data-en="Vaccination programme at a school">Program vaksinasi di sekolah</span> <a class="vid-tt" href="https://www.tiktok.com/@klinikhijraadungun/video/7700487418578734357" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></figcaption>
+      </figure>
+      <figure class="vid rv" style="--d:1">
+        <a class="vid-play" href="https://www.tiktok.com/@klinikhijraadungun/video/7698684176060435732" target="_blank" rel="noopener" data-v="media/v-7698684176060435732.mp4" aria-label="Main video: Latihan kompetensi staf (OSCE)">
+          <img src="media/v-7698684176060435732.webp" width="360" height="640" loading="lazy" decoding="async" alt="Latihan kompetensi staf (OSCE)" />
+          <span class="vid-btn" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+        </a>
+        <figcaption><span data-en="Staff competency training (OSCE)">Latihan kompetensi staf (OSCE)</span> <a class="vid-tt" href="https://www.tiktok.com/@klinikhijraadungun/video/7698684176060435732" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></figcaption>
+      </figure>
+    </div>
+    <p class="vid-more rv"><a class="btn btn-line" href="https://www.tiktok.com/@klinikhijraadungun" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg><span data-en="More videos on TikTok">Lagi video di TikTok</span></a></p>
+  </div>
+</section>
+
 <!-- ═══ PANELS ═══ -->
 <section class="sec sec-soft" id="panels">
   <div class="wrap">
@@ -950,6 +1092,8 @@ ul{margin:0;padding:0;list-style:none}
         <p class="foot-about" data-en="A 24-hour medical clinic in Kuala Dungun, Terengganu. The 4th branch of Hijraa Group. Comprehensive, friendly and affordable care for the whole family.">Klinik perubatan 24 jam di Kuala Dungun, Terengganu. Cawangan ke-4 Hijraa Group. Rawatan menyeluruh, mesra dan berpatutan untuk seluruh keluarga.</p>
         <div class="social">
           <a href="https://www.facebook.com/klinikhijraadungun/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ic" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+          <a href="https://www.instagram.com/klinikhijraadungun/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ic" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          <a href="https://www.tiktok.com/@klinikhijraadungun" target="_blank" rel="noopener" aria-label="TikTok"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
           <a href="https://team-crm-one.vercel.app/chat/dungun?src=website" aria-label="Chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></a>
           <a href="https://www.google.com/maps?q=Klinik+Hijraa+24+Jam+Dungun" target="_blank" rel="noopener" aria-label="Google Maps"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></a>
         </div>
@@ -960,6 +1104,7 @@ ul{margin:0;padding:0;list-style:none}
           <li><a href="#about" data-en="About">Tentang</a></li>
           <li><a href="#services" data-en="Services">Perkhidmatan</a></li>
           <li><a href="#doctors" data-en="Doctors">Doktor</a></li>
+          <li><a href="#gallery" data-en="Gallery">Galeri</a></li>
           <li><a href="#panels" data-en="Panels">Panel</a></li>
           <li><a href="#faq" data-en="FAQ">Soalan Lazim</a></li>
           <li><a href="#location" data-en="Location">Lokasi</a></li>
@@ -1027,6 +1172,21 @@ ul{margin:0;padding:0;list-style:none}
   }
   langBtns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
   try{ if(localStorage.getItem('hij-lang')==='en') setLang('en'); }catch(e){}
+
+  // clinic videos: tap the poster to play right here (one at a time)
+  d.addEventListener('click', function(e){
+    var a=e.target.closest&&e.target.closest('a[data-v]'); if(!a) return;
+    e.preventDefault();
+    var img=a.querySelector('img'), v=d.createElement('video');
+    v.src=a.getAttribute('data-v'); v.poster=img.src; v.controls=true; v.playsInline=true; v.preload='auto';
+    v.setAttribute('playsinline',''); v.setAttribute('aria-label',img.alt);
+    a.parentNode.replaceChild(v,a);
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    if(window.gtag) gtag('event','video_play',{video:img.alt});
+  });
+  d.addEventListener('play', function(e){
+    [].forEach.call(d.querySelectorAll('.vid video'), function(o){ if(o!==e.target) o.pause(); });
+  }, true);
 
   // cards ease in as they scroll into view
   var items=[].slice.call(d.querySelectorAll('.rv'));

@@ -9,7 +9,7 @@
 // The SEO part of each <head> (Search Console tag, meta, JSON-LD) lives in
 // head-dungun.html / head-paka.html and is inserted unchanged.
 // This folder starts with "_" so GitHub Pages (Jekyll) never publishes it.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -52,6 +52,33 @@ const PANELS = ["PERKESO HSP", "PEKA B40", "MARA", "MedKad", "MiCare", "PM Care"
   "Health Metrics", "HealthConnect", "MedNefits", "Medilink Global", "Compumed", "WeCare", "e-MAS", "TNB",
   "UiTM", "Perodua", "KeTengah", "Maidam", "NIOSH", "MMC Corporation", "Swift"];
 
+/* Photos & videos from the clinics' own social pages (owner, 15 Dec 2026: "take
+   videos and pictures from our facebook, instagram and tiktok and put inside
+   our websites"). Files live in ./media (copied to the Paka repo on build):
+   g-*.webp are stills cut from the TikTok videos, team.webp is the year-end team
+   photo posted on Instagram, v-<id>.webp/.mp4 are each TikTok video's poster
+   and a small 480p copy (made with yt-dlp + ffmpeg), loaded only when tapped;
+   every video also links to its TikTok post. Left out on purpose: graphic
+   procedure close-ups, children's faces in stills, and anything showing
+   giveaways (Google restricted Dungun's reviews for incentives, Dec 2026). */
+const TIKTOK = "https://www.tiktok.com/@klinikhijraadungun";
+const GALLERY = [
+  ["g-osce.webp", 576, 690, "Latihan kompetensi staf (OSCE)", "Staff competency training (OSCE)"],
+  ["g-latihan.webp", 576, 690, "Doktor & jururawat berlatih prosedur bersama", "Doctors and nurses practising procedures together"],
+  ["g-doktor.webp", 576, 690, "Doktor kami, sedia membantu 24 jam", "Our doctors, here for you 24 hours"],
+  ["g-vaksin.webp", 576, 690, "Program vaksinasi influenza, SMK Tengku Intan Zaharah, Dungun", "Flu vaccination programme, SMK Tengku Intan Zaharah, Dungun"],
+  ["g-saringan.webp", 576, 690, "Saringan kesihatan, Hari Diabetes Sedunia 2026, Dungun", "Health screening, World Diabetes Day 2026, Dungun"],
+  ["g-sunat.webp", 576, 690, "Program Jom Sunat Cuti Sekolah 2026", "School-holiday circumcision programme 2026"],
+];
+const HOME_VIDEOS = [
+  ["7685234044900019474", "Perkhidmatan apa ada di klinik?", "What can you get done at the clinic?"],
+  ["7463034943728340242", "Khatan tanpa takut — 2 juta tontonan", "Fear-free circumcision — 2 million views"],
+  ["7717602359664184584", "Jom Sunat Cuti Sekolah 2026", "School-holiday circumcision 2026"],
+  ["7684939487054466322", "Medical checkup untuk belajar & bekerja", "Medical check-ups for study & work"],
+  ["7700487418578734357", "Program vaksinasi di sekolah", "Vaccination programme at a school"],
+  ["7698684176060435732", "Latihan kompetensi staf (OSCE)", "Staff competency training (OSCE)"],
+];
+
 const SITES = {
   dungun: {
     out: join(HERE, "..", "index.html"),
@@ -79,7 +106,9 @@ const SITES = {
     extraServices: [],
     footAbout: ["Klinik perubatan 24 jam di Kuala Dungun, Terengganu. Cawangan ke-4 Hijraa Group. Rawatan menyeluruh, mesra dan berpatutan untuk seluruh keluarga.",
       "A 24-hour medical clinic in Kuala Dungun, Terengganu. The 4th branch of Hijraa Group. Comprehensive, friendly and affordable care for the whole family."],
-    social: [["facebook", "Facebook", "https://www.facebook.com/klinikhijraadungun/"]],
+    social: [["facebook", "Facebook", "https://www.facebook.com/klinikhijraadungun/"],
+      ["instagram", "Instagram", "https://www.instagram.com/klinikhijraadungun/"],
+      ["tiktok", "TikTok", TIKTOK]],
     doctors: withDoctor(["NS", "Dr. Nadiah binti Mohd Shah", "MBBCh, Alexandria", "MMC 83363"]),
     areas: null,
     legal: null,
@@ -129,7 +158,8 @@ const SITES = {
     footAbout: ["Klinik perubatan 24 jam di Paka, Terengganu. Sebahagian daripada rangkaian Hijraa Group. Rawatan menyeluruh, mesra dan berpatutan untuk seluruh keluarga.",
       "A 24-hour medical clinic in Paka, Terengganu. Part of the Hijraa Group network. Comprehensive, friendly and affordable care for the whole family."],
     social: [["facebook", "Facebook", "https://www.facebook.com/profile.php?id=61585001010235"],
-      ["instagram", "Instagram", "https://www.instagram.com/hijraapaka"]],
+      ["instagram", "Instagram", "https://www.instagram.com/hijraapaka"],
+      ["tiktok", "TikTok", TIKTOK]],
     doctors: withDoctor(["SA", "Dr. Sakinah binti Aduka", "MD, UMS", "MMC 89172"]),
     areas: {
       text: ["Kami menerima pesakit dari seluruh daerah Dungun dan Kemaman.", "We welcome patients from across the Dungun and Kemaman districts."],
@@ -197,11 +227,39 @@ const ICONS = {
   // filled icons carry their own fill so they ignore the stroke style
   star: '<path fill="currentColor" stroke="none" d="M11.48 3.5a.56.56 0 0 1 1.04 0l2.12 5.11a.56.56 0 0 0 .48.35l5.52.44a.56.56 0 0 1 .32.99l-4.2 3.6a.56.56 0 0 0-.19.56l1.29 5.38a.56.56 0 0 1-.84.61l-4.72-2.88a.56.56 0 0 0-.59 0l-4.72 2.88a.56.56 0 0 1-.84-.61l1.28-5.38a.56.56 0 0 0-.18-.56l-4.2-3.6a.56.56 0 0 1 .32-.99l5.52-.44a.56.56 0 0 0 .48-.35z"/>',
   facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  tiktok: '<path d="M14 3v12a4 4 0 1 1-4-4"/><path d="M14 3a5 5 0 0 0 5 5"/>',
+  play: '<path fill="currentColor" stroke="none" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>',
   // the clinic's chat: WhatsApp-like bubble with a medical cross (never WhatsApp's own mark)
   chat: '<path d="M12 2.5c-5.2 0-9.4 4-9.4 8.9 0 1.8.6 3.5 1.6 4.9L3.2 21l4.8-1.5c1.2.6 2.6 1 4 1 5.2 0 9.4-4 9.4-8.9S17.2 2.5 12 2.5z"/><path fill="currentColor" stroke="none" d="M10.9 7.5h2.2v2.8h2.8v2.2h-2.8v2.8h-2.2v-2.8H8.1v-2.2h2.8z"/>',
 };
 const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${Object.entries(ICONS)
   .map(([id, p]) => `<symbol id="i-${id}" viewBox="0 0 24 24">${p}</symbol>`).join("")}</svg>`;
+
+/** A clinic video, hosted here (media/v-<id>.mp4, ~0.5–3 MB, 480p). The poster
+ *  links to the TikTok post (works without JavaScript); the page script swaps
+ *  in the video and plays it on tap, so nothing downloads until then. TikTok's
+ *  own embed player only shows a "watch on TikTok" screen (tested 15 Dec 2026),
+ *  so it is not used. `pre` = path to the site root. */
+const videoCard = ([id, ms, en], pre = "", n = 0) => `<figure class="vid rv" style="--d:${n % 4}">
+        <a class="vid-play" href="${TIKTOK}/video/${id}" target="_blank" rel="noopener" data-v="${pre}media/v-${id}.mp4" aria-label="${esc(`Main video: ${ms}`)}">
+          <img src="${pre}media/v-${id}.webp" width="360" height="640" loading="lazy" decoding="async" alt="${esc(ms)}" />
+          <span class="vid-btn" aria-hidden="true">${ic("play")}</span>
+        </a>
+        <figcaption>${t(ms, en)} <a class="vid-tt" href="${TIKTOK}/video/${id}" target="_blank" rel="noopener">${ic("tiktok")}TikTok</a></figcaption>
+      </figure>`;
+const videoSection = (videos, pre = "", soft = false, head = ["Tonton di TikTok", "Watch on TikTok", "Lihat sendiri suasana dan rawatan di klinik kami.", "See our clinic and care for yourself."]) => `<section class="sec${soft ? " sec-soft" : ""}" id="video">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      ${t("Video", "Videos", "span", 'class="eyebrow"')}
+      ${t(head[0], head[1], "h2", 'class="h2"')}
+      ${t(head[2], head[3], "p", 'class="intro"')}
+    </div>
+    <div class="vid-grid${videos.length > 3 ? " v6" : ""}">
+      ${videos.map((v, n) => videoCard(v, pre, n)).join("\n      ")}
+    </div>
+    <p class="vid-more rv"><a class="btn btn-line" href="${TIKTOK}" target="_blank" rel="noopener">${ic("tiktok")}${t("Lagi video di TikTok", "More videos on TikTok")}</a></p>
+  </div>
+</section>`;
 
 /* ─────────────────────────────── the page ─────────────────────────────── */
 
@@ -220,8 +278,8 @@ function page(s) {
   const ALSO = [["Pembedahan kecil", "Minor surgery"], ["Rawatan luka", "Wound care"], ["Saringan kesihatan", "Health screening"],
     ["Ujian alahan", "Allergy testing"], ["Pembersihan telinga", "Ear cleaning"], ["Perancang keluarga", "Family planning"],
     ["Saringan jaundis bayi", "Neonatal jaundice screening"], ...s.extraServices];
-  const NAV = [["#services", "Perkhidmatan", "Services"], ["#doctors", "Doktor", "Doctors"], ["#panels", "Panel", "Panels"],
-    ["#faq", "Soalan Lazim", "FAQ"], ["#location", "Lokasi", "Location"]];
+  const NAV = [["#services", "Perkhidmatan", "Services"], ["#doctors", "Doktor", "Doctors"], ["#gallery", "Galeri", "Gallery"],
+    ["#panels", "Panel", "Panels"], ["#faq", "Soalan Lazim", "FAQ"], ["#location", "Lokasi", "Location"]];
   const logo = (cls, h) => `<img class="${cls}" src="logo-hijraa.png" width="${Math.round(h * 183 / 132)}" height="${h}" alt="${esc(s.name)}" />`;
   const year = new Date().getFullYear();
 
@@ -403,6 +461,35 @@ ${sprite}
     </div>
   </div>
 </section>
+
+<!-- ═══ GALLERY ═══ -->
+<section class="sec sec-soft" id="gallery">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      ${t("Galeri", "Gallery", "span", 'class="eyebrow"')}
+      ${t("Di sebalik tabir Hijraa", "Behind the scenes at Hijraa", "h2", 'class="h2"')}
+      ${t("Pasukan kami sentiasa berlatih, dan turun ke komuniti di sekitar Dungun dan Paka.",
+        "Our team keeps training, and gets out into the community around Dungun and Paka.", "p", 'class="intro"')}
+    </div>
+    <figure class="team-photo rv">
+      <img src="media/team.webp" width="990" height="385" loading="lazy" decoding="async" alt="${esc("Pasukan Klinik Hijraa Dungun & Paka")}" />
+      ${t("Pasukan Hijraa Dungun & Paka — jamuan akhir tahun, Disember 2026", "The Hijraa Dungun & Paka team — year-end gathering, December 2026", "figcaption")}
+    </figure>
+    <div class="gal-grid">
+      ${GALLERY.map(([f, w, h, ms, en], n) => `<figure class="gal rv" style="--d:${n % 3}">
+        <img src="media/${f}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(ms)}" />
+        ${t(ms, en, "figcaption")}
+      </figure>`).join("\n      ")}
+    </div>
+    <div class="follow rv">
+      ${t("Ikuti kami:", "Follow us:", "span", 'class="also-l"')}
+      ${s.social.map(([i, label, url]) => `<a class="chip" href="${url}" target="_blank" rel="noopener">${ic(i)}${label}</a>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VIDEO ═══ -->
+${videoSection(HOME_VIDEOS)}
 
 <!-- ═══ PANELS ═══ -->
 <section class="sec sec-soft" id="panels">
@@ -874,6 +961,41 @@ ul{margin:0;padding:0;list-style:none}
 .cc-actions .btn,.loc-actions .btn,.ask-cta .btn,.sheet-cta .btn{white-space:normal;text-align:center}
 @media(max-width:359px){.cc-actions,.loc-actions,.ask-cta,.sheet-cta{grid-template-columns:1fr}.mbar{gap:6px;padding-left:8px;padding-right:8px}.mbar a{font-size:.7rem}.mbar .mbar-chat{font-size:.92rem;gap:7px}}
 
+/* gallery & videos (photos and TikToks from the clinic's own social pages) */
+.team-photo{margin:32px auto 0;max-width:990px;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.team-photo img{display:block;width:100%;height:auto;aspect-ratio:990/385;object-fit:cover}
+.team-photo figcaption,.gal figcaption{padding:12px 16px;font-size:.88rem;font-weight:600;color:var(--body)}
+.gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:990px;margin:14px auto 0}
+@media(min-width:768px){.gal-grid{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}}
+.team-photo + .gal-grid{margin-top:16px}
+.gal{margin:0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.gal figcaption{padding:10px 12px;font-size:.8rem;line-height:1.35}
+@media(min-width:768px){.gal figcaption{padding:12px 14px;font-size:.86rem}}
+.follow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:26px}
+.follow .chip .ic{width:16px;height:16px;color:var(--brand)}
+.follow .chip:hover{border-color:var(--brand-200);color:var(--brand)}
+.vid-grid{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:14px;margin:32px -20px 0;padding:0 20px 6px;scroll-padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.vid-grid::-webkit-scrollbar{display:none}
+@media(min-width:600px){.vid-grid{grid-auto-columns:38%}}
+@media(min-width:768px){.vid-grid{margin:32px -32px 0;padding:0 32px 6px;scroll-padding:0 32px}}
+@media(min-width:960px){.vid-grid{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);margin:32px 0 0;padding:0;overflow:visible}}
+@media(min-width:960px){.vid-grid:not(.v6){max-width:760px;margin-left:auto;margin-right:auto}}
+@media(min-width:1180px){.vid-grid.v6{grid-template-columns:repeat(6,1fr)}}
+.vid{margin:0;scroll-snap-align:start}
+.vid-play,.vid video{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--navy);border:0;object-fit:cover}
+.vid-play img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.vid-play:hover img{transform:scale(1.03)}
+.vid-play::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,20,55,.45))}
+.vid-btn{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-items:center;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--brand);box-shadow:0 10px 26px -8px rgba(11,20,55,.6);transition:transform .2s}
+.vid-play:hover .vid-btn{transform:scale(1.08)}
+.vid-btn .ic{width:26px;height:26px;margin-left:3px}
+.vid figcaption{margin-top:10px;font-size:.88rem;font-weight:700;color:var(--navy);line-height:1.35}
+.vid-tt{display:inline-flex;align-items:center;gap:3px;margin-left:2px;font-size:.76rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.vid-tt .ic{width:12px;height:12px}
+.vid-tt:hover{color:var(--brand)}
+.vid-more{margin-top:26px;text-align:center}
+
 /* reveal on scroll (only when JavaScript runs; the page reads fine without it) */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 70ms)}
 .js .rv.in{opacity:1;transform:none}
@@ -919,6 +1041,21 @@ const JS = `
   }
   langBtns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
   try{ if(localStorage.getItem('hij-lang')==='en') setLang('en'); }catch(e){}
+
+  // clinic videos: tap the poster to play right here (one at a time)
+  d.addEventListener('click', function(e){
+    var a=e.target.closest&&e.target.closest('a[data-v]'); if(!a) return;
+    e.preventDefault();
+    var img=a.querySelector('img'), v=d.createElement('video');
+    v.src=a.getAttribute('data-v'); v.poster=img.src; v.controls=true; v.playsInline=true; v.preload='auto';
+    v.setAttribute('playsinline',''); v.setAttribute('aria-label',img.alt);
+    a.parentNode.replaceChild(v,a);
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    if(window.gtag) gtag('event','video_play',{video:img.alt});
+  });
+  d.addEventListener('play', function(e){
+    [].forEach.call(d.querySelectorAll('.vid video'), function(o){ if(o!==e.target) o.pause(); });
+  }, true);
 
   // cards ease in as they scroll into view
   var items=[].slice.call(d.querySelectorAll('.rv'));
@@ -989,6 +1126,12 @@ const SERVICE_PAGES = (s) => [
       [["Boleh bayar ansuran?", "Boleh — Atome, Shopee PayLater atau Maybank Ezy Payment Plan, dipilih semasa membayar di klinik."],
         ["Can I pay in instalments?", "Yes — Atome, Shopee PayLater or Maybank Ezy Payment Plan, chosen when you pay at the clinic."]],
     ],
+    videos: [
+      ["7678267325522480391", "Kuiz: mitos turun berat badan", "Quiz: weight-loss myths"],
+      ["7664396063117282576", "Kesilapan biasa bila nak kurus", "Common weight-loss mistakes"],
+      ["7665263525366910224", "Berdengkur? Berat badan boleh terjejas", "Snoring can hold your weight loss back"],
+    ],
+    videoHead: ["Tonton: tips turun berat badan", "Watch: weight-loss tips", "Video pendek daripada doktor dan staf kami.", "Short videos from our doctors and staff."],
     cta: [["Mula hari ini", "Start today"], ["Chat dengan kami untuk tanya harga, kesesuaian atau masa terbaik untuk datang.", "Chat with us about prices, suitability or the best time to come in."]],
   },
   {
@@ -1041,6 +1184,12 @@ const SERVICE_PAGES = (s) => [
       [["Boleh guna panel?", "Bergantung kepada panel anda. Hantar nama panel melalui chat dan staf kami akan sahkan."],
         ["Can I use my panel?", "It depends on your panel. Send its name by chat and our staff will confirm."]],
     ],
+    videos: [
+      ["7704252907083943189", "Doktor terangkan prosedur buang cyst", "A doctor explains cyst removal"],
+      ["7685586820255599879", "Rawatan kuku masuk isi", "Ingrown toenail treatment"],
+      ["7678274940574960904", "Keluarkan Implanon dengan selamat", "Safe Implanon removal"],
+    ],
+    videoHead: ["Tonton prosedur kami", "Watch our procedures", "Doktor kami terangkan setiap langkah. Sesetengah video menunjukkan prosedur sebenar.", "Our doctors explain each step. Some videos show real procedures."],
     cta: [["Tempah slot anda", "Book your slot"], ["Chat dengan kami dan hantar gambar — kami beri anggaran harga dan tarikh yang sesuai.", "Chat with us and send a photo — we'll give a price estimate and a suitable date."]],
   },
 ];
@@ -1088,8 +1237,8 @@ const serviceLinks = (s, prefix = "") => `<div class="svc-links rv">
 function servicePage(s, p) {
   const url = `${s.url}${p.slug}/`;
   const logo = (cls, h) => `<img class="${cls}" src="../logo-hijraa.png" width="${Math.round(h * 183 / 132)}" height="${h}" alt="${esc(s.name)}" />`;
-  const NAV = [["#services", "Perkhidmatan", "Services"], ["#doctors", "Doktor", "Doctors"], ["#panels", "Panel", "Panels"],
-    ["#faq", "Soalan Lazim", "FAQ"], ["#location", "Lokasi", "Location"]];
+  const NAV = [["#services", "Perkhidmatan", "Services"], ["#doctors", "Doktor", "Doctors"], ["#gallery", "Galeri", "Gallery"],
+    ["#panels", "Panel", "Panels"], ["#faq", "Soalan Lazim", "FAQ"], ["#location", "Lokasi", "Location"]];
   const year = new Date().getFullYear();
   const ld = {
     "@context": "https://schema.org",
@@ -1210,7 +1359,9 @@ ${sprite}
   </div>
 </section>
 
-<section class="sec sec-soft" id="faq">
+${p.videos ? videoSection(p.videos, "../", true, p.videoHead) : ""}
+
+<section class="sec${p.videos ? "" : " sec-soft"}" id="faq">
   <div class="wrap faq-grid">
     <div class="faq-side rv">
       ${t("Soalan Lazim", "FAQ", "span", 'class="eyebrow"')}
@@ -1330,4 +1481,10 @@ for (const [key, s] of Object.entries(SITES)) {
     console.log(`${key}: /${p.slug}/ (${(sp.length / 1024).toFixed(1)} KB)`);
   }
   writeFileSync(join(root, "sitemap.xml"), sitemap(s));
+  // photos & video posters: one copy in this repo's ./media, mirrored to the other site
+  const media = join(HERE, "..", "media");
+  if (join(root, "media") !== media) {
+    mkdirSync(join(root, "media"), { recursive: true });
+    for (const f of readdirSync(media)) copyFileSync(join(media, f), join(root, "media", f));
+  }
 }
