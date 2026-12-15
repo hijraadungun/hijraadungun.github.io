@@ -359,8 +359,8 @@ ${sprite}
       <span class="status"><span class="dot"></span>${t("Buka sekarang · 24 jam, setiap hari", "Open now · 24 hours, every day")}</span>
       ${t(s.root[0], s.root[1], "p", 'class="kicker"')}
       <h1>${th("Klinik <em>24 Jam</em> di", "<em>24-Hour</em> Clinic in")} <span class="town">${s.town}</span></h1>
-      ${t(`Klinik Perubatan Hijraa 24 Jam ${s.branch} — jiran anda yang sentiasa buka, siang atau malam. Kecemasan, X-Ray, ultrasound, khatan, house call dan banyak lagi. Walk-in dialu-alukan.`,
-        `Hijraa 24-Hour Medical Clinic, ${s.branch} — your neighbourhood clinic that never closes, day or night. Emergencies, X-Ray, ultrasound, circumcision, house calls and more. Walk-ins welcome.`, "p", 'class="lead"')}
+      ${t(`Klinik Perubatan Hijraa 24 Jam ${s.branch} — klinik 24/7 yang boleh diharap, dengan doktor sentiasa ada pada bila-bila masa, siang atau malam. Kecemasan, X-Ray, ultrasound, khatan, house call dan banyak lagi. Walk-in dialu-alukan.`,
+        `Hijraa 24-Hour Medical Clinic, ${s.branch} — a reliable 24/7 clinic with doctors available at all times, day or night. Emergencies, X-Ray, ultrasound, circumcision, house calls and more. Walk-ins welcome.`, "p", 'class="lead"')}
       <div class="cta-row">
         <a class="btn btn-chat btn-lg" href="${s.chat}">${ic("chat")}${t("Chat Kami", "Chat With Us")}</a>
         <a class="btn btn-line btn-lg" href="tel:${s.tel}">${ic("phone")}${s.phone}</a>
@@ -403,7 +403,7 @@ ${sprite}
     <div class="about-grid">
       <div class="rv">
         ${t("Tentang Kami", "About Us", "span", 'class="eyebrow"')}
-        ${th("Lebih daripada klinik — kami <em>jiran</em> anda", "More than a clinic — we're your <em>neighbours</em>", "h2", 'class="h2"')}
+        ${th("Klinik 24/7 yang boleh diharap — <em>doktor sentiasa ada</em>", "A reliable 24/7 clinic — <em>doctors on duty at all times</em>", "h2", 'class="h2"')}
       </div>
       <div class="rv" style="--d:1">
         ${t(s.about[0], s.about[1], "p", 'class="intro"')}
