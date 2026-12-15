@@ -313,7 +313,7 @@ ${analytics()}
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 <script>document.documentElement.classList.add('js')</script>
 <style>${CSS}${SVC_CSS}</style>
 </head>
@@ -323,7 +323,7 @@ ${sprite}
 
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
-    <a class="logo" href="#top" aria-label="${esc(s.name)}">${logo("logo-img", 44)}</a>
+    <a class="logo lockup" href="#top" aria-label="${esc(s.name)}">${logo("logo-img", 40)}<span class="lk" aria-hidden="true">${s.branch.toUpperCase()}</span></a>
     <nav class="nav" aria-label="Utama">
       ${NAV.map(([h, ms, en]) => t(ms, en, "a", `href="${h}"`)).join("\n      ")}
     </nav>
@@ -589,7 +589,8 @@ ${sprite}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <span class="foot-logo">${logo("", 40)}</span>
+        <span class="foot-logo lockup">${logo("", 46)}<span class="lk">${s.branch.toUpperCase()}</span></span>
+        <p class="tagline">Your Premium Care</p>
         ${t(s.footAbout[0], s.footAbout[1], "p", 'class="foot-about"')}
         <div class="social">
           ${s.social.map(([i, label, url]) => `<a href="${url}" target="_blank" rel="noopener" aria-label="${label}">${ic(i)}</a>`).join("\n          ")}
@@ -914,7 +915,7 @@ ${analytics()}
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 <script>document.documentElement.classList.add('js')</script>
 <style>${CSS}${SVC_CSS}</style>
 </head>
@@ -924,7 +925,7 @@ ${sprite}
 
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
-    <a class="logo" href="${s.url}" aria-label="${esc(s.name)}">${logo("logo-img", 44)}</a>
+    <a class="logo lockup" href="${s.url}" aria-label="${esc(s.name)}">${logo("logo-img", 40)}<span class="lk" aria-hidden="true">${s.branch.toUpperCase()}</span></a>
     <nav class="nav" aria-label="Utama">
       ${NAV.map(([h, ms, en]) => t(ms, en, "a", `href="${s.url}${h}"`)).join("\n      ")}
     </nav>
@@ -1040,7 +1041,8 @@ ${p.videos ? videoSection(p.videos, "../", true, p.videoHead) : ""}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <span class="foot-logo">${logo("", 40)}</span>
+        <span class="foot-logo lockup">${logo("", 46)}<span class="lk">${s.branch.toUpperCase()}</span></span>
+        <p class="tagline">Your Premium Care</p>
         ${t(s.footAbout[0], s.footAbout[1], "p", 'class="foot-about"')}
         <div class="social">
           ${s.social.map(([i, label, u]) => `<a href="${u}" target="_blank" rel="noopener" aria-label="${label}">${ic(i)}</a>`).join("\n          ")}
