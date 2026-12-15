@@ -9,7 +9,7 @@
 // The SEO part of each <head> (Search Console tag, meta, JSON-LD) lives in
 // head-dungun.html / head-paka.html and is inserted unchanged.
 // This folder starts with "_" so GitHub Pages (Jekyll) never publishes it.
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -51,6 +51,28 @@ const withDoctor = (d) => DOCTORS.map((x) => x ?? d);
 const PANELS = ["PERKESO HSP", "PEKA B40", "MARA", "MedKad", "MiCare", "PM Care", "Etiqa", "IHP Healthcare",
   "Health Metrics", "HealthConnect", "MedNefits", "Medilink Global", "Compumed", "WeCare", "e-MAS", "TNB",
   "UiTM", "Perodua", "KeTengah", "Maidam", "NIOSH", "MMC Corporation", "Swift"];
+
+/* Panel logos (owner, 15 Dec 2026: "use their panel real logo"): media/p-<slug>.svg or
+   .webp, taken from each organisation's own site or Wikimedia Commons. A panel with no
+   logo file shows its name as text. */
+const PANEL_SLUG = { "AIA": "aia", "PM Care": "pmcare", "TNB": "tnb", "HealthConnect": "healthconnect", "Etiqa": "etiqa",
+  "MARA": "mara", "MedKad": "medkad", "MiCare": "micare", "IHP Healthcare": "ihp", "Health Metrics": "healthmetrics",
+  "MedNefits": "mednefits", "Medilink Global": "medilink", "Compumed": "compumed", "WeCare": "wecare", "e-MAS": "emas",
+  "UiTM": "uitm", "Perodua": "perodua", "KeTengah": "ketengah", "Maidam": "maidam", "NIOSH": "niosh",
+  "MMC Corporation": "mmc", "Swift": "swift", "PERKESO HSP": "perkeso", "PEKA B40": "pekab40" };
+const panelLogo = (name) => {
+  const slug = PANEL_SLUG[name];
+  if (!slug) return null;
+  for (const ext of ["svg", "webp", "png"]) if (existsSync(join(HERE, "..", "media", `p-${slug}.${ext}`))) return `media/p-${slug}.${ext}`;
+  return null;
+};
+const panelTile = (name, top) => {
+  const src = panelLogo(name);
+  if (!src) return top ? `<span class="chip chip-hot">${ic("shield")}${name}</span>` : `<span class="chip">${name}</span>`;
+  return top
+    ? `<span class="plogo plogo-top"><img src="${src}" alt="${esc(name)}" loading="lazy" decoding="async" /><small>${name}</small></span>`
+    : `<span class="plogo" title="${esc(name)}"><img src="${src}" alt="${esc(name)}" loading="lazy" decoding="async" /></span>`;
+};
 
 /* Photos & videos from the clinics' own social pages (owner, 15 Dec 2026: "take
    videos and pictures from our facebook, instagram and tiktok and put inside
@@ -129,7 +151,11 @@ const SITES = {
       ["instagram", "Instagram", "https://www.instagram.com/klinikhijraadungun/"],
       ["tiktok", "TikTok", TIKTOK]],
     doctors: withDoctor(["NS", "Dr. Nadiah binti Mohd Shah", "MBBCh, Alexandria", "MMC 83363"]),
-    areas: null,
+    // nearby towns, for people (and searches) from around the district
+    areas: {
+      text: ["Kami menerima pesakit dari seluruh daerah Dungun.", "We welcome patients from across the Dungun district."],
+      list: ["Kuala Dungun", "Sura", "Kuala Abang", "Rantau Abang", "Bukit Besi", "Ketengah Jaya", "Paka"],
+    },
     legal: null,
     sister: { name: "Klinik Hijraa 24 Jam Paka", url: "https://hijraapaka.github.io/", place: "Jalan Santong, Taman Johan, 23100 Paka" },
     faqs: [
@@ -324,11 +350,13 @@ function page(s) {
 ${head}
 ${analytics()}
 <meta name="theme-color" content="#ffffff" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ffffff'/><path d='M50 80C22 58 20 34 38 31c8-1.4 12 4.6 12 8 0-3.4 4-9.4 12-8 18 3 16 27-12 49Z' fill='%23d82b05'/></svg>" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script>document.documentElement.classList.add('js')</script>
 <style>${CSS}${SVC_CSS}</style>
 </head>
@@ -517,12 +545,12 @@ ${sprite}
     <div class="panel-box rv">
       ${t("Paling kerap digunakan", "Most used by our patients", "p", 'class="panel-label"')}
       <div class="chips panel-top">
-        ${s.topPanels.map((p) => `<span class="chip chip-hot">${ic("shield")}${p}</span>`).join("\n        ")}
+        ${s.topPanels.map((p) => panelTile(p, true)).join("\n        ")}
       </div>
       ${t("Panel lain yang diterima", "Other panels accepted", "p", 'class="panel-label panel-label-2"')}
       <div class="chips">
         ${[...PANELS.filter((p) => !s.topPanels.includes(p) && !/PERKESO|PEKA/.test(p)), ...PANELS.filter((p) => /PERKESO|PEKA/.test(p))]
-          .map((p) => `<span class="chip">${p}</span>`).join("\n        ")}
+          .map((p) => panelTile(p, false)).join("\n        ")}
         ${t("& banyak lagi…", "& many more…", "span", 'class="chip chip-more"')}
       </div>
       <p class="panel-note">${ic("card")}${t("Tunjukkan kad panel anda semasa pendaftaran.", "Show your panel card at registration.")}</p>
@@ -940,15 +968,21 @@ function servicePage(s, p) {
 <meta property="og:description" content="${esc(p.desc)}" />
 <meta property="og:url" content="${url}" />
 <meta property="og:locale" content="ms_MY" />
-<meta property="og:image" content="${s.url}logo.jpg" />
+<meta property="og:image" content="${s.url}og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 ${analytics()}
 <meta name="theme-color" content="#ffffff" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ffffff'/><path d='M50 80C22 58 20 34 38 31c8-1.4 12 4.6 12 8 0-3.4 4-9.4 12-8 18 3 16 27-12 49Z' fill='%23d82b05'/></svg>" />
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon-48.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script>document.documentElement.classList.add('js')</script>
 <style>${CSS}${SVC_CSS}</style>
 </head>
