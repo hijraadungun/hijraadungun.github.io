@@ -110,8 +110,11 @@ const SITES = {
     heroImg: ["g-saringan.webp", "Saringan kesihatan oleh pasukan Hijraa di Dungun"],
     about: ["Klinik Hijraa 24 Jam Dungun ialah cawangan ke-4 Hijraa Group, beroperasi sejak 5 Mei 2022. Kami menyediakan rawatan perubatan yang menyeluruh, mesra dan berpatutan untuk keluarga di Dungun, Paka dan sekitarnya — pada bila-bila masa.",
       "Klinik Hijraa 24 Jam Dungun is the 4th branch of Hijraa Group, operating since 5 May 2022. We provide comprehensive, friendly and affordable medical care for families in Dungun, Paka and the surrounding areas — any time of day."],
-    panelPoint: ["PERKESO HSP, PEKA B40, MARA, MedKad dan lebih 25 panel insurans korporat.",
-      "PERKESO HSP, PEKA B40, MARA, MedKad and 25+ corporate insurance panels."],
+    // the panels most patients use here (owner, 15 Dec 2026); PERKESO and PEKA B40 are the
+    // least used at both clinics, so they stay listed but are not highlighted
+    topPanels: ["PM Care", "TNB", "HealthConnect", "Etiqa"],
+    panelPoint: ["PM Care, TNB, HealthConnect, Etiqa dan lebih 25 panel insurans & korporat lain.",
+      "PM Care, TNB, HealthConnect, Etiqa and 25+ other insurance & corporate panels."],
     familyDesc: ["Perancang keluarga & saringan bayi", "Family planning & infant screening"],
     extraServices: [],
     footAbout: ["Klinik perubatan 24 jam di Kuala Dungun, Terengganu. Cawangan ke-4 Hijraa Group. Rawatan menyeluruh, mesra dan berpatutan untuk seluruh keluarga.",
@@ -130,8 +133,8 @@ const SITES = {
         ["Where is the clinic located?", "We are located at 2785 & 2786 Ground Floor Batu, 48, Jalan Paka, 23000 Kuala Dungun, Terengganu — near Dungun town centre."]],
       [["Apakah perkhidmatan yang ditawarkan?", "Rawatan kecemasan & am 24 jam, X-Ray, ultrasound, ECG, nebuliser, IV drip, rawatan luka, khatan, pembedahan kecil, vaksinasi, saringan kesihatan, ujian alahan, perancang keluarga, pembersihan telinga, saringan jaundis bayi dan house call (rawatan di rumah)."],
         ["What services do you offer?", "24-hour emergency & general care, X-Ray, ultrasound, ECG, nebuliser, IV drip, wound care, circumcision, minor surgery, vaccination, health screening, allergy testing, family planning, ear cleaning, neonatal jaundice screening and house calls."]],
-      [["Adakah klinik menerima panel PERKESO dan insurans?", "Ya. Kami menerima lebih 30 panel termasuk PERKESO HSP, PEKA B40, MARA, MedKad, MiCare, IHP Healthcare, Etiqa, PM Care dan banyak lagi."],
-        ["Do you accept PERKESO and insurance panels?", "Yes. We accept 30+ panels including PERKESO HSP, PEKA B40, MARA, MedKad, MiCare, IHP Healthcare, Etiqa, PM Care and more."]],
+      [["Adakah klinik menerima panel insurans dan korporat?", "Ya. Panel yang paling kerap digunakan di klinik kami ialah PM Care, TNB, HealthConnect dan Etiqa. Kami juga menerima MARA, MedKad, MiCare, IHP Healthcare, PERKESO HSP, PEKA B40 dan banyak lagi — lebih 30 panel kesemuanya."],
+        ["Do you accept insurance and corporate panels?", "Yes. The panels our patients use most are PM Care, TNB, HealthConnect and Etiqa. We also accept MARA, MedKad, MiCare, IHP Healthcare, PERKESO HSP, PEKA B40 and more — 30+ panels in all."]],
       [["Bolehkah buat khatan di sini?", "Ya, perkhidmatan khatan disediakan oleh doktor kami. Hubungi 013-9237548 atau chat dengan kami untuk temujanji."],
         ["Can I get circumcision done here?", "Yes, circumcision is performed by our doctors. Call 013-9237548 or chat with us to book."]],
       [["Adakah perkhidmatan house call (rawatan di rumah)?", "Ya. Kami menyediakan house call termasuk pemeriksaan doktor, pemasangan IV drip, rawatan luka dan penjagaan di rumah. Chat dengan kami untuk maklumat lanjut."],
@@ -164,8 +167,9 @@ const SITES = {
     heroImg: ["g-latihan.webp", "Doktor dan jururawat Hijraa berlatih bersama"],
     about: ["Klinik Hijraa 24 Jam Paka ialah sebahagian daripada rangkaian Hijraa Group, dibuka pada 5 Januari 2025. Kami menyediakan rawatan perubatan yang menyeluruh, mesra dan berpatutan untuk keluarga di Paka, Kertih, Kijal, Dungun dan sekitarnya — pada bila-bila masa.",
       "Klinik Hijraa 24 Jam Paka is part of the Hijraa Group network, opened on 5 January 2025. We provide comprehensive, friendly and affordable medical care for families in Paka, Kertih, Kijal, Dungun and the surrounding areas — at any time."],
-    panelPoint: ["PERKESO HSP, PEKA B40, MARA, MedKad dan lebih 30 panel insurans korporat.",
-      "PERKESO HSP, PEKA B40, MARA, MedKad and 30+ corporate insurance panels."],
+    topPanels: ["AIA", "PM Care", "TNB", "HealthConnect"],
+    panelPoint: ["AIA, PM Care, TNB, HealthConnect dan lebih 30 panel insurans & korporat lain.",
+      "AIA, PM Care, TNB, HealthConnect and 30+ other insurance & corporate panels."],
     familyDesc: ["Perancang keluarga, buku pink & saringan bayi", "Family planning, pink book & infant screening"],
     extraServices: [["Buka buku pink", "Antenatal booking"]],
     footAbout: ["Klinik perubatan 24 jam di Paka, Terengganu. Sebahagian daripada rangkaian Hijraa Group. Rawatan menyeluruh, mesra dan berpatutan untuk seluruh keluarga.",
@@ -187,8 +191,8 @@ const SITES = {
         ["Where is the clinic located?", "We are located at PT 9209 & 9210, Ground & First Floor, Taman Johan, Jalan Santong, 23100 Paka, Terengganu."]],
       [["Apakah perkhidmatan yang ditawarkan?", "Rawatan kecemasan & am 24 jam, X-Ray, ultrasound, ECG, nebuliser, IV drip, rawatan luka, khatan, pembedahan kecil, vaksinasi, saringan kesihatan, ujian alahan, perancang keluarga, pembersihan telinga, saringan jaundis bayi, buka buku pink dan house call."],
         ["What services are offered?", "24-hour emergency & general care, X-Ray, ultrasound, ECG, nebuliser, IV drip, wound care, circumcision, minor surgery, vaccination, health screening, allergy testing, family planning, ear cleaning, infant jaundice screening, antenatal booking and house calls."]],
-      [["Adakah klinik menerima panel PERKESO dan insurans?", "Ya. Kami menerima lebih 30 panel termasuk PERKESO HSP, PEKA B40, MARA, MedKad, MiCare, IHP Healthcare, Etiqa, PM Care dan banyak lagi."],
-        ["Do you accept PERKESO and insurance panels?", "Yes. We accept 30+ panels including PERKESO HSP, PEKA B40, MARA, MedKad, MiCare, IHP Healthcare, Etiqa, PM Care and many more."]],
+      [["Adakah klinik menerima panel insurans dan korporat?", "Ya. Panel yang paling kerap digunakan di klinik kami ialah AIA, PM Care, TNB dan HealthConnect. Kami juga menerima Etiqa, MARA, MedKad, MiCare, IHP Healthcare, PERKESO HSP, PEKA B40 dan banyak lagi — lebih 30 panel kesemuanya."],
+        ["Do you accept insurance and corporate panels?", "Yes. The panels our patients use most are AIA, PM Care, TNB and HealthConnect. We also accept Etiqa, MARA, MedKad, MiCare, IHP Healthcare, PERKESO HSP, PEKA B40 and many more — 30+ panels in all."]],
       [["Bolehkah buat khatan di sini?", "Ya, perkhidmatan khatan disediakan oleh doktor kami. Hubungi 018-5925343 atau chat dengan kami untuk temujanji."],
         ["Can circumcision be done here?", "Yes, circumcision is performed by our doctors. Call 018-5925343 or chat with us to make an appointment."]],
       [["Adakah perkhidmatan house call (rawatan di rumah)?", "Ya. Kami menyediakan house call termasuk pemeriksaan doktor, pemasangan IV drip, rawatan luka dan penjagaan di rumah. Chat dengan kami untuk maklumat lanjut."],
@@ -363,7 +367,7 @@ ${sprite}
       </div>
       <ul class="proof">
         <li><span class="stars" aria-hidden="true">${ic("star").repeat(5)}</span>${th(`<b>4.9</b> · ${s.reviews} ulasan Google`, `<b>4.9</b> · ${s.reviews} Google reviews`)}</li>
-        <li>${ic("shield")}${t("Panel PERKESO & PEKA B40", "PERKESO & PEKA B40 panel")}</li>
+        <li>${ic("shield")}${t(`Panel ${s.topPanels.join(", ")}`, `${s.topPanels.join(", ")} panels`)}</li>
         <li>${ic("badge")}${t("7 doktor berdaftar MMC", "7 MMC-registered doctors")}</li>
       </ul>
     </div>
@@ -495,11 +499,18 @@ ${sprite}
     <div class="sec-head center rv">
       ${t("Panel Diterima", "Panels Accepted", "span", 'class="eyebrow"')}
       ${t("Kami terima lebih 30 panel insurans", "We accept 30+ insurance panels", "h2", 'class="h2"')}
-      ${t("Termasuk panel kerajaan, PERKESO dan korporat.", "Including government, PERKESO and corporate panels.", "p", 'class="intro"')}
+      ${t(`Panel utama di Hijraa ${s.branch}: ${s.topPanels.join(", ")} — serta panel insurans, korporat dan kerajaan lain.`,
+        `Our main panels at Hijraa ${s.branch}: ${s.topPanels.join(", ")} — plus other insurance, corporate and government panels.`, "p", 'class="intro"')}
     </div>
     <div class="panel-box rv">
+      ${t("Paling kerap digunakan", "Most used by our patients", "p", 'class="panel-label"')}
+      <div class="chips panel-top">
+        ${s.topPanels.map((p) => `<span class="chip chip-hot">${ic("shield")}${p}</span>`).join("\n        ")}
+      </div>
+      ${t("Panel lain yang diterima", "Other panels accepted", "p", 'class="panel-label panel-label-2"')}
       <div class="chips">
-        ${PANELS.map((p, n) => `<span class="chip${n < 2 ? " chip-hot" : ""}">${n < 2 ? ic("shield") : ""}${p}</span>`).join("\n        ")}
+        ${[...PANELS.filter((p) => !s.topPanels.includes(p) && !/PERKESO|PEKA/.test(p)), ...PANELS.filter((p) => /PERKESO|PEKA/.test(p))]
+          .map((p) => `<span class="chip">${p}</span>`).join("\n        ")}
         ${t("& banyak lagi…", "& many more…", "span", 'class="chip chip-more"')}
       </div>
       <p class="panel-note">${ic("card")}${t("Tunjukkan kad panel anda semasa pendaftaran.", "Show your panel card at registration.")}</p>
