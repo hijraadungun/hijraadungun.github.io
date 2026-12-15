@@ -107,7 +107,13 @@ const SITES = {
     group: ["Cawangan ke-4 Hijraa Group", "Hijraa Group's 4th branch"],
     root: ["Menjaga keluarga Dungun sejak 2022", "Caring for Dungun families since 2022"],
     stamp: ["Bersama Dungun sejak 2022", "With Dungun since 2022"],
-    heroImg: ["g-saringan.webp", "Saringan kesihatan oleh pasukan Hijraa di Dungun"],
+    // hero slideshow (owner, 15 Dec 2026: photos change all the time; no small inset photo)
+    heroImgs: [["g-saringan.webp", "Saringan kesihatan oleh pasukan Hijraa di Dungun"],
+      ["g-vaksin.webp", "Program vaksinasi influenza di sekolah"],
+      ["g-sunat.webp", "Ruang Jom Sunat di Klinik Hijraa"],
+      ["g-osce.webp", "Latihan kompetensi staf Hijraa"],
+      ["g-latihan.webp", "Doktor dan jururawat Hijraa berlatih bersama"],
+      ["g-doktor.webp", "Pasukan Klinik Hijraa"]],
     about: ["Klinik Hijraa 24 Jam Dungun ialah cawangan ke-4 Hijraa Group, beroperasi sejak 5 Mei 2022. Kami menyediakan rawatan perubatan yang menyeluruh, mesra dan berpatutan untuk keluarga di Dungun, Paka dan sekitarnya — pada bila-bila masa.",
       "Klinik Hijraa 24 Jam Dungun is the 4th branch of Hijraa Group, operating since 5 May 2022. We provide comprehensive, friendly and affordable medical care for families in Dungun, Paka and the surrounding areas — any time of day."],
     // the panels most patients use here (owner, 15 Dec 2026); PERKESO and PEKA B40 are the
@@ -164,7 +170,12 @@ const SITES = {
     group: ["Rangkaian Hijraa Group", "Part of Hijraa Group"],
     root: ["Menjaga keluarga Paka sejak 2025", "Caring for Paka families since 2025"],
     stamp: ["Bersama Paka sejak 2025", "With Paka since 2025"],
-    heroImg: ["g-latihan.webp", "Doktor dan jururawat Hijraa berlatih bersama"],
+    heroImgs: [["g-latihan.webp", "Doktor dan jururawat Hijraa berlatih bersama"],
+      ["g-osce.webp", "Latihan kompetensi staf Hijraa"],
+      ["g-sunat.webp", "Ruang Jom Sunat di Klinik Hijraa"],
+      ["g-saringan.webp", "Saringan kesihatan oleh pasukan Hijraa"],
+      ["g-vaksin.webp", "Program vaksinasi influenza di sekolah"],
+      ["g-doktor.webp", "Pasukan Klinik Hijraa"]],
     about: ["Klinik Hijraa 24 Jam Paka ialah sebahagian daripada rangkaian Hijraa Group, dibuka pada 5 Januari 2025. Kami menyediakan rawatan perubatan yang menyeluruh, mesra dan berpatutan untuk keluarga di Paka, Kertih, Kijal, Dungun dan sekitarnya — pada bila-bila masa.",
       "Klinik Hijraa 24 Jam Paka is part of the Hijraa Group network, opened on 5 January 2025. We provide comprehensive, friendly and affordable medical care for families in Paka, Kertih, Kijal, Dungun and the surrounding areas — at any time."],
     topPanels: ["AIA", "PM Care", "TNB", "HealthConnect"],
@@ -373,8 +384,9 @@ ${sprite}
     </div>
 
     <div class="hero-art">
-      <figure class="arch"><img src="media/${s.heroImg[0]}" width="576" height="690" fetchpriority="high" decoding="async" alt="${esc(s.heroImg[1])}" /></figure>
-      <figure class="hero-round"><img src="media/g-doktor.webp" width="576" height="690" decoding="async" alt="${esc("Pasukan Klinik Hijraa")}" /></figure>
+      <figure class="arch">${s.heroImgs.map(([f, alt], n) => n === 0
+        ? `<img class="on" src="media/${f}" width="576" height="690" fetchpriority="high" decoding="async" alt="${esc(alt)}" />`
+        : `<img src="media/${f}" width="576" height="690" decoding="async" alt="${esc(alt)}" />`).join("")}</figure>
       <span class="float-badge fb-1">${ic("star")}<b>4.9</b> · ${s.reviews} Google</span>
       <span class="float-badge fb-2">${ic("users")}${t(s.stamp[0], s.stamp[1])}</span>
     </div>
@@ -638,7 +650,7 @@ ${sprite}
   <a class="mbar-chat" href="${s.chat}">${ic("chat")}${t("Chat Kami", "Chat")}</a>
   <a href="${s.directions}" target="_blank" rel="noopener">${ic("nav")}${t("Arah", "Directions")}</a>
 </nav>
-<a class="fab" href="${s.chat}" aria-label="Chat">${ic("chat")}<span class="fab-tip">${t("Chat dengan kami", "Chat with us")}</span></a>
+<a class="fab" href="${s.chat}"><span class="fab-ic">${ic("chat")}</span><span class="fab-tip">${t("Chat dengan kami", "Chat with us")}<small>${t("Doktor sedia 24/7", "Doctors ready 24/7")}</small></span></a>
 
 <script>${JS}</script>
 </body>
@@ -690,6 +702,16 @@ const JS = `
   }
   langBtns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
   try{ if(localStorage.getItem('hij-lang')==='en') setLang('en'); }catch(e){}
+
+  // hero photos fade from one to the next (still for people who turn motion off)
+  var slides=[].slice.call(d.querySelectorAll('.arch img'));
+  if(slides.length>1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    var si=0;
+    setInterval(function(){
+      if(d.hidden) return;
+      slides[si].classList.remove('on'); si=(si+1)%slides.length; slides[si].classList.add('on');
+    }, 2000);
+  }
 
   // clinic videos: tap the poster to play right here (one at a time)
   d.addEventListener('click', function(e){
@@ -1090,7 +1112,7 @@ ${p.videos ? videoSection(p.videos, "../", true, p.videoHead) : ""}
   <a class="mbar-chat" href="${s.chat}">${ic("chat")}${t("Chat Kami", "Chat")}</a>
   <a href="${s.directions}" target="_blank" rel="noopener">${ic("nav")}${t("Arah", "Directions")}</a>
 </nav>
-<a class="fab" href="${s.chat}" aria-label="Chat">${ic("chat")}<span class="fab-tip">${t("Chat dengan kami", "Chat with us")}</span></a>
+<a class="fab" href="${s.chat}"><span class="fab-ic">${ic("chat")}</span><span class="fab-tip">${t("Chat dengan kami", "Chat with us")}<small>${t("Doktor sedia 24/7", "Doctors ready 24/7")}</small></span></a>
 
 <script>${JS}</script>
 </body>

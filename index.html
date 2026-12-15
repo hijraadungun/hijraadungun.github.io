@@ -344,10 +344,9 @@ ul{margin:0;padding:0;list-style:none}
 @media(min-width:960px){.hero-art{max-width:450px;margin-bottom:0}}
 .hero-art::before{content:"";position:absolute;inset:-12px -12px 14px 14px;border-radius:999px 999px 34px 34px;border:2px dashed var(--brand);opacity:.35}
 .arch{position:relative;border-radius:999px 999px 28px 28px;overflow:hidden;aspect-ratio:4/5;border:6px solid #fff;box-shadow:var(--shadow-lg);background:var(--sand-2)}
-.arch img{width:100%;height:100%;object-fit:cover}
-.hero-round{position:absolute;left:-26px;bottom:-14px;width:108px;height:108px;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:var(--shadow);background:var(--sand-2)}
-.hero-round img{width:100%;height:100%;object-fit:cover}
-@media(min-width:960px){.hero-round{width:140px;height:140px;left:-48px}}
+/* slideshow: the photos sit on top of each other and cross-fade (build.mjs JS moves .on) */
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 2.6s ease-out}
+.arch img.on{opacity:1;transform:none}
 .float-badge{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;box-shadow:var(--shadow);font-weight:700;font-size:.8rem;color:var(--navy);white-space:nowrap;animation:bob 6s ease-in-out infinite}
 .float-badge .ic{width:16px;height:16px;color:var(--brand)}
 .fb-1 .ic{color:#f5a524}
@@ -602,17 +601,29 @@ ul{margin:0;padding:0;list-style:none}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -12px 30px -20px rgba(13,0,76,.4)}
 .mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:16px;background:var(--sand);color:var(--navy);font-weight:700;font-size:.76rem}
 .mbar a .ic{width:20px;height:20px;color:var(--brand)}
-.mbar .mbar-chat{flex-direction:row;gap:9px;background:var(--chat);color:#fff;font-size:1rem;font-weight:800;box-shadow:0 10px 22px -12px rgba(21,128,61,.9)}
-.mbar .mbar-chat .ic{color:#fff;width:22px;height:22px}
+/* chat is the main action (owner, 15 Dec 2026: "emphasise chat with us, make it move
+   excitedly"): a pulsing ring, a hop-and-wiggle every few seconds and a light sweep.
+   All motion stops for people who turn motion off (rule at the end of this file). */
+.mbar .mbar-chat{position:relative;overflow:visible;flex-direction:row;gap:9px;background:var(--chat);color:#fff;font-size:1.02rem;font-weight:800;box-shadow:0 10px 22px -12px rgba(21,128,61,.9);animation:hop 3.2s ease-in-out infinite}
+.mbar .mbar-chat::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(22,163,74,.55);animation:ring 1.8s ease-out infinite}
+.mbar .mbar-chat::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%) no-repeat;background-size:250% 100%;animation:shine 3.2s ease-in-out infinite}
+.mbar .mbar-chat .ic{color:#fff;width:22px;height:22px;animation:wiggle 3.2s ease-in-out infinite}
 @media(min-width:960px){.mbar{display:none}}
 .fab{display:none}
 @media(min-width:960px){
-  .fab{position:fixed;right:26px;bottom:26px;z-index:45;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--chat-fab);color:#fff;box-shadow:0 18px 34px -12px rgba(22,163,74,.75);transition:transform .2s}
-  .fab:hover{transform:scale(1.07)}
-  .fab .ic{width:30px;height:30px}
-  .fab-tip{position:absolute;right:74px;top:50%;transform:translateY(-50%) translateX(6px);background:var(--navy);color:#fff;font-weight:700;font-size:.84rem;padding:8px 12px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-  .fab:hover .fab-tip,.fab:focus-visible .fab-tip{opacity:1;transform:translateY(-50%)}
+  .fab{position:fixed;right:26px;bottom:26px;z-index:45;display:flex;align-items:center;gap:12px;padding:9px 22px 9px 9px;border-radius:999px;background:var(--chat-fab);color:#fff;box-shadow:0 18px 34px -12px rgba(22,163,74,.8);transition:transform .2s,background .2s;animation:hop 3.2s ease-in-out infinite}
+  .fab::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(22,163,74,.55);animation:ring 1.8s ease-out infinite;pointer-events:none}
+  .fab::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%) no-repeat;background-size:250% 100%;animation:shine 3.2s ease-in-out infinite;pointer-events:none}
+  .fab:hover{background:var(--chat);animation-play-state:paused}
+  .fab-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--chat-fab);flex:none}
+  .fab-ic .ic{width:26px;height:26px;animation:wiggle 3.2s ease-in-out infinite}
+  .fab-tip{display:flex;flex-direction:column;line-height:1.15;font-weight:800;font-size:1rem;white-space:nowrap}
+  .fab-tip small{font-weight:600;font-size:.74rem;opacity:.92;margin-top:3px}
 }
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}100%{box-shadow:0 0 0 16px rgba(22,163,74,0)}}
+@keyframes hop{0%,62%,100%{transform:none}68%{transform:translateY(-8px)}74%{transform:translateY(0)}79%{transform:translateY(-4px)}84%{transform:none}}
+@keyframes wiggle{0%,60%,100%{transform:none}66%{transform:rotate(-16deg)}72%{transform:rotate(14deg)}78%{transform:rotate(-9deg)}84%{transform:rotate(5deg)}90%{transform:none}}
+@keyframes shine{0%,55%{background-position:120% 0}85%,100%{background-position:-120% 0}}
 
 /* the smallest phones (320 px): paired buttons stack, labels may wrap */
 .loc-actions .btn,.ask-cta .btn,.sheet-cta .btn{white-space:normal;text-align:center}
@@ -715,8 +726,7 @@ ul{margin:0;padding:0;list-style:none}
     </div>
 
     <div class="hero-art">
-      <figure class="arch"><img src="media/g-saringan.webp" width="576" height="690" fetchpriority="high" decoding="async" alt="Saringan kesihatan oleh pasukan Hijraa di Dungun" /></figure>
-      <figure class="hero-round"><img src="media/g-doktor.webp" width="576" height="690" decoding="async" alt="Pasukan Klinik Hijraa" /></figure>
+      <figure class="arch"><img class="on" src="media/g-saringan.webp" width="576" height="690" fetchpriority="high" decoding="async" alt="Saringan kesihatan oleh pasukan Hijraa di Dungun" /><img src="media/g-vaksin.webp" width="576" height="690" decoding="async" alt="Program vaksinasi influenza di sekolah" /><img src="media/g-sunat.webp" width="576" height="690" decoding="async" alt="Ruang Jom Sunat di Klinik Hijraa" /><img src="media/g-osce.webp" width="576" height="690" decoding="async" alt="Latihan kompetensi staf Hijraa" /><img src="media/g-latihan.webp" width="576" height="690" decoding="async" alt="Doktor dan jururawat Hijraa berlatih bersama" /><img src="media/g-doktor.webp" width="576" height="690" decoding="async" alt="Pasukan Klinik Hijraa" /></figure>
       <span class="float-badge fb-1"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><b>4.9</b> · 1,400+ Google</span>
       <span class="float-badge fb-2"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span data-en="With Dungun since 2022">Bersama Dungun sejak 2022</span></span>
     </div>
@@ -1170,7 +1180,7 @@ ul{margin:0;padding:0;list-style:none}
   <a class="mbar-chat" href="https://team-crm-one.vercel.app/chat/dungun?src=website"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-en="Chat">Chat Kami</span></a>
   <a href="https://www.google.com/maps/dir/?api=1&destination=Klinik+Hijraa+24+Jam+Dungun" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-nav"/></svg><span data-en="Directions">Arah</span></a>
 </nav>
-<a class="fab" href="https://team-crm-one.vercel.app/chat/dungun?src=website" aria-label="Chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="fab-tip"><span data-en="Chat with us">Chat dengan kami</span></span></a>
+<a class="fab" href="https://team-crm-one.vercel.app/chat/dungun?src=website"><span class="fab-ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><span class="fab-tip"><span data-en="Chat with us">Chat dengan kami</span><small><span data-en="Doctors ready 24/7">Doktor sedia 24/7</span></small></span></a>
 
 <script>
 (function(){
@@ -1209,6 +1219,16 @@ ul{margin:0;padding:0;list-style:none}
   }
   langBtns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
   try{ if(localStorage.getItem('hij-lang')==='en') setLang('en'); }catch(e){}
+
+  // hero photos fade from one to the next (still for people who turn motion off)
+  var slides=[].slice.call(d.querySelectorAll('.arch img'));
+  if(slides.length>1 && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    var si=0;
+    setInterval(function(){
+      if(d.hidden) return;
+      slides[si].classList.remove('on'); si=(si+1)%slides.length; slides[si].classList.add('on');
+    }, 2000);
+  }
 
   // clinic videos: tap the poster to play right here (one at a time)
   d.addEventListener('click', function(e){
