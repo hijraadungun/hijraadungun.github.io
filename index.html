@@ -515,14 +515,14 @@ ul{margin:0;padding:0;list-style:none}
 .panel-top .chip{padding:12px 20px;font-size:1rem}
 @media(min-width:960px){.panel-top .chip{padding:14px 26px;font-size:1.08rem}}
 /* panel logos: white tiles so every logo sits on a light background */
-.plogo{display:inline-grid;place-items:center;height:58px;min-width:96px;padding:10px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;transition:transform .2s,box-shadow .2s,border-color .2s}
-.plogo img{height:34px;width:auto;max-width:130px;object-fit:contain}
+.plogo{display:inline-grid;place-items:center;height:62px;min-width:96px;padding:9px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.plogo img{height:42px;width:auto;max-width:130px;object-fit:contain}
 .plogo:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:var(--brand-200)}
 .plogo-top{height:auto;min-width:150px;gap:8px;padding:16px 20px 12px;border:2px solid var(--brand);border-radius:18px;box-shadow:0 14px 28px -18px rgba(0,23,228,.55)}
 .plogo-top img{height:52px;max-width:170px}
 .plogo-top small{font-size:.78rem;font-weight:800;color:var(--brand);letter-spacing:.02em}
 @media(min-width:960px){.plogo-top{min-width:180px;padding:20px 26px 14px}.plogo-top img{height:62px;max-width:200px}}
-@media(max-width:480px){.plogo{min-width:0;height:50px;padding:8px 12px}.plogo img{height:28px;max-width:104px}.plogo-top{min-width:calc(50% - 6px);height:auto}.plogo-top img{height:44px;max-width:130px}}
+@media(max-width:480px){.plogo{min-width:0;height:50px;padding:8px 12px}.plogo img{height:28px;max-width:104px}.panel-top{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plogo-top{min-width:0;width:100%;height:auto;padding:14px 10px 10px}.plogo-top img{height:44px;max-width:100%}}
 .chip-hot{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:800}
 .chip-hot .ic{color:#fff}
 .chip-more{background:transparent;border-style:dashed;color:var(--muted)}
@@ -1019,32 +1019,32 @@ ul{margin:0;padding:0;list-style:none}
     <div class="panel-box rv">
       <p class="panel-label" data-en="Most used by our patients">Paling kerap digunakan</p>
       <div class="chips panel-top">
-        <span class="chip chip-hot"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>PM Care</span>
-        <span class="chip chip-hot"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>TNB</span>
-        <span class="chip chip-hot"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>HealthConnect</span>
-        <span class="chip chip-hot"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Etiqa</span>
+        <span class="plogo plogo-top"><img src="media/p-pmcare.webp" alt="PM Care" loading="lazy" decoding="async" /><small>PM Care</small></span>
+        <span class="plogo plogo-top"><img src="media/p-tnb.svg" alt="TNB" loading="lazy" decoding="async" /><small>TNB</small></span>
+        <span class="plogo plogo-top"><img src="media/p-healthconnect.webp" alt="HealthConnect" loading="lazy" decoding="async" /><small>HealthConnect</small></span>
+        <span class="plogo plogo-top"><img src="media/p-etiqa.webp" alt="Etiqa" loading="lazy" decoding="async" /><small>Etiqa</small></span>
       </div>
       <p class="panel-label panel-label-2" data-en="Other panels accepted">Panel lain yang diterima</p>
       <div class="chips">
-        <span class="chip">MARA</span>
-        <span class="chip">MedKad</span>
-        <span class="chip">MiCare</span>
-        <span class="chip">IHP Healthcare</span>
-        <span class="chip">Health Metrics</span>
-        <span class="chip">MedNefits</span>
-        <span class="chip">Medilink Global</span>
-        <span class="chip">Compumed</span>
-        <span class="chip">WeCare</span>
-        <span class="chip">e-MAS</span>
-        <span class="chip">UiTM</span>
-        <span class="chip">Perodua</span>
-        <span class="chip">KeTengah</span>
-        <span class="chip">Maidam</span>
-        <span class="chip">NIOSH</span>
-        <span class="chip">MMC Corporation</span>
-        <span class="chip">Swift</span>
-        <span class="chip">PERKESO HSP</span>
-        <span class="chip">PEKA B40</span>
+        <span class="plogo" title="MARA"><img src="media/p-mara.webp" alt="MARA" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="MedKad"><img src="media/p-medkad.webp" alt="MedKad" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="MiCare"><img src="media/p-micare.webp" alt="MiCare" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="IHP Healthcare"><img src="media/p-ihp.webp" alt="IHP Healthcare" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="Health Metrics"><img src="media/p-healthmetrics.webp" alt="Health Metrics" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="MedNefits"><img src="media/p-mednefits.svg" alt="MedNefits" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="Medilink Global"><img src="media/p-medilink.webp" alt="Medilink Global" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="Compumed"><img src="media/p-compumed.svg" alt="Compumed" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="WeCare"><img src="media/p-wecare.webp" alt="WeCare" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="e-MAS"><img src="media/p-emas.webp" alt="e-MAS" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="UiTM"><img src="media/p-uitm.webp" alt="UiTM" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="Perodua"><img src="media/p-perodua.webp" alt="Perodua" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="KeTengah"><img src="media/p-ketengah.webp" alt="KeTengah" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="Maidam"><img src="media/p-maidam.webp" alt="Maidam" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="NIOSH"><img src="media/p-niosh.webp" alt="NIOSH" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="MMC Corporation"><img src="media/p-mmc.svg" alt="MMC Corporation" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="Swift"><img src="media/p-swift.webp" alt="Swift" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="PERKESO HSP"><img src="media/p-perkeso.webp" alt="PERKESO HSP" loading="lazy" decoding="async" /></span>
+        <span class="plogo" title="PEKA B40"><img src="media/p-pekab40.webp" alt="PEKA B40" loading="lazy" decoding="async" /></span>
         <span class="chip chip-more" data-en="&amp; many more…">&amp; banyak lagi…</span>
       </div>
       <p class="panel-note"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg><span data-en="Show your panel card at registration.">Tunjukkan kad panel anda semasa pendaftaran.</span></p>
