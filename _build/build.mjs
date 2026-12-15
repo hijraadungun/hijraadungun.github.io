@@ -62,13 +62,20 @@ const PANELS = ["PERKESO HSP", "PEKA B40", "MARA", "MedKad", "MiCare", "PM Care"
    procedure close-ups, children's faces in stills, and anything showing
    giveaways (Google restricted Dungun's reviews for incentives, Dec 2026). */
 const TIKTOK = "https://www.tiktok.com/@klinikhijraadungun";
-const GALLERY = [
-  ["g-osce.webp", 576, 690, "Latihan kompetensi staf (OSCE)", "Staff competency training (OSCE)"],
-  ["g-latihan.webp", 576, 690, "Doktor & jururawat berlatih prosedur bersama", "Doctors and nurses practising procedures together"],
-  ["g-doktor.webp", 576, 690, "Doktor kami, sedia membantu 24 jam", "Our doctors, here for you 24 hours"],
-  ["g-vaksin.webp", 576, 690, "Program vaksinasi influenza, SMK Tengku Intan Zaharah, Dungun", "Flu vaccination programme, SMK Tengku Intan Zaharah, Dungun"],
-  ["g-saringan.webp", 576, 690, "Saringan kesihatan, Hari Diabetes Sedunia 2026, Dungun", "Health screening, World Diabetes Day 2026, Dungun"],
-  ["g-sunat.webp", 576, 690, "Program Jom Sunat Cuti Sekolah 2026", "School-holiday circumcision programme 2026"],
+/* "Bersama Komuniti": real outreach, dates and places as shown in the clinic's
+   own TikTok posts (Dec 2026 redesign, owner: "rooted to community"). Add the
+   next event here, newest first; the first card is shown large. */
+const EVENTS = [
+  ["g-saringan.webp", ["28 Nov 2026", "28 Nov 2026"], ["Sambutan Hari Diabetes Sedunia", "World Diabetes Day"],
+    ["Saringan kesihatan sebagai rakan kolaborasi PEKA B40, Perkarangan Kuarters Hospital Dungun Lama.", "Health screening as a PEKA B40 collaborator, at the old Dungun Hospital quarters grounds."]],
+  ["g-sunat.webp", ["7 Dis 2026", "7 Dec 2026"], ["Jom Sunat Cuti Sekolah 2026", "School-holiday circumcision day 2026"],
+    ["Hari khatan beramai-ramai untuk adik-adik, di Hijraa Dungun & Paka.", "A circumcision day for the boys of our community, at Hijraa Dungun & Paka."]],
+  ["g-vaksin.webp", ["22 Okt 2026", "22 Oct 2026"], ["Program Vaksinasi Influenza", "Flu vaccination programme"],
+    ["Vaksinasi untuk warga SMK Tengku Intan Zaharah, Dungun.", "Flu jabs for SMK Tengku Intan Zaharah, Dungun."]],
+  ["g-osce.webp", ["Latihan berkala", "Regular training"], ["Latihan kompetensi staf (OSCE)", "Staff competency training (OSCE)"],
+    ["Doktor membimbing jururawat & pembantu klinik, supaya rawatan anda sentiasa selamat.", "Doctors coach our nurses and clinic assistants, so your care stays safe."]],
+  ["g-latihan.webp", ["Setiap hari", "Every day"], ["Pasukan yang saling membantu", "A team that helps each other"],
+    ["Doktor, jururawat dan staf kaunter bekerja bersama, 24 jam sehari.", "Doctors, nurses and front-desk staff work together, around the clock."]],
 ];
 const HOME_VIDEOS = [
   ["7685234044900019474", "Perkhidmatan apa ada di klinik?", "What can you get done at the clinic?"],
@@ -98,6 +105,9 @@ const SITES = {
     reviews: "1,400+",
     since: ["Sejak 5 Mei 2022", "Since 5 May 2022"],
     group: ["Cawangan ke-4 Hijraa Group", "Hijraa Group's 4th branch"],
+    root: ["Menjaga keluarga Dungun sejak 2022", "Caring for Dungun families since 2022"],
+    stamp: ["Bersama Dungun sejak 2022", "With Dungun since 2022"],
+    heroImg: ["g-saringan.webp", "Saringan kesihatan oleh pasukan Hijraa di Dungun"],
     about: ["Klinik Hijraa 24 Jam Dungun ialah cawangan ke-4 Hijraa Group, beroperasi sejak 5 Mei 2022. Kami menyediakan rawatan perubatan yang menyeluruh, mesra dan berpatutan untuk keluarga di Dungun, Paka dan sekitarnya — pada bila-bila masa.",
       "Klinik Hijraa 24 Jam Dungun is the 4th branch of Hijraa Group, operating since 5 May 2022. We provide comprehensive, friendly and affordable medical care for families in Dungun, Paka and the surrounding areas — any time of day."],
     panelPoint: ["PERKESO HSP, PEKA B40, MARA, MedKad dan lebih 25 panel insurans korporat.",
@@ -149,6 +159,9 @@ const SITES = {
     reviews: "240+",
     since: ["Dibuka 5 Januari 2025", "Opened 5 January 2025"],
     group: ["Rangkaian Hijraa Group", "Part of Hijraa Group"],
+    root: ["Menjaga keluarga Paka sejak 2025", "Caring for Paka families since 2025"],
+    stamp: ["Bersama Paka sejak 2025", "With Paka since 2025"],
+    heroImg: ["g-latihan.webp", "Doktor dan jururawat Hijraa berlatih bersama"],
     about: ["Klinik Hijraa 24 Jam Paka ialah sebahagian daripada rangkaian Hijraa Group, dibuka pada 5 Januari 2025. Kami menyediakan rawatan perubatan yang menyeluruh, mesra dan berpatutan untuk keluarga di Paka, Kertih, Kijal, Dungun dan sekitarnya — pada bila-bila masa.",
       "Klinik Hijraa 24 Jam Paka is part of the Hijraa Group network, opened on 5 January 2025. We provide comprehensive, friendly and affordable medical care for families in Paka, Kertih, Kijal, Dungun and the surrounding areas — at any time."],
     panelPoint: ["PERKESO HSP, PEKA B40, MARA, MedKad dan lebih 30 panel insurans korporat.",
@@ -261,6 +274,9 @@ const videoSection = (videos, pre = "", soft = false, head = ["Tonton di TikTok"
   </div>
 </section>`;
 
+/** A sea wave between sections (the coast of Dungun & Paka). */
+const WAVE = (cls) => `<svg class="wave ${cls}" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 70V38C120 18 240 8 360 14s240 30 360 30 240-26 360-30 240 8 360 24v32z"/></svg>`;
+
 /* ─────────────────────────────── the page ─────────────────────────────── */
 
 function page(s) {
@@ -278,7 +294,7 @@ function page(s) {
   const ALSO = [["Pembedahan kecil", "Minor surgery"], ["Rawatan luka", "Wound care"], ["Saringan kesihatan", "Health screening"],
     ["Ujian alahan", "Allergy testing"], ["Pembersihan telinga", "Ear cleaning"], ["Perancang keluarga", "Family planning"],
     ["Saringan jaundis bayi", "Neonatal jaundice screening"], ...s.extraServices];
-  const NAV = [["#services", "Perkhidmatan", "Services"], ["#doctors", "Doktor", "Doctors"], ["#gallery", "Galeri", "Gallery"],
+  const NAV = [["#services", "Perkhidmatan", "Services"], ["#doctors", "Doktor", "Doctors"], ["#komuniti", "Komuniti", "Community"],
     ["#panels", "Panel", "Panels"], ["#faq", "Soalan Lazim", "FAQ"], ["#location", "Lokasi", "Location"]];
   const logo = (cls, h) => `<img class="${cls}" src="logo-hijraa.png" width="${Math.round(h * 183 / 132)}" height="${h}" alt="${esc(s.name)}" />`;
   const year = new Date().getFullYear();
@@ -297,7 +313,7 @@ ${analytics()}
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script>document.documentElement.classList.add('js')</script>
 <style>${CSS}${SVC_CSS}</style>
 </head>
@@ -334,14 +350,13 @@ ${sprite}
 
 <!-- ═══ HERO ═══ -->
 <section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="status"><span class="dot"></span>${t("Buka sekarang · 24 jam, setiap hari", "Open now · 24 hours, every day")}</span>
-      ${t(`Klinik Perubatan Hijraa 24 Jam ${s.branch}`, `Hijraa 24-Hour Medical Clinic, ${s.branch}`, "p", 'class="kicker"')}
+      ${t(s.root[0], s.root[1], "p", 'class="kicker"')}
       <h1>${th("Klinik <em>24 Jam</em> di", "<em>24-Hour</em> Clinic in")} <span class="town">${s.town}</span></h1>
-      ${t("Rawatan perubatan profesional bila-bila masa — siang atau malam. Kecemasan, X-Ray, ultrasound, khatan, house call dan banyak lagi. Walk-in dialu-alukan 24 jam.",
-        "Professional medical care any time — day or night. Emergencies, X-Ray, ultrasound, circumcision, house calls and more. Walk-ins welcome 24 hours.", "p", 'class="lead"')}
+      ${t(`Klinik Perubatan Hijraa 24 Jam ${s.branch} — jiran anda yang sentiasa buka, siang atau malam. Kecemasan, X-Ray, ultrasound, khatan, house call dan banyak lagi. Walk-in dialu-alukan.`,
+        `Hijraa 24-Hour Medical Clinic, ${s.branch} — your neighbourhood clinic that never closes, day or night. Emergencies, X-Ray, ultrasound, circumcision, house calls and more. Walk-ins welcome.`, "p", 'class="lead"')}
       <div class="cta-row">
         <a class="btn btn-chat btn-lg" href="${s.chat}">${ic("chat")}${t("Chat Kami", "Chat With Us")}</a>
         <a class="btn btn-line btn-lg" href="tel:${s.tel}">${ic("phone")}${s.phone}</a>
@@ -353,29 +368,14 @@ ${sprite}
       </ul>
     </div>
 
-    <div class="card-zone">
-      <aside class="clinic-card" aria-label="${esc(s.name)}">
-        <div class="cc-top">
-          <span class="cc-logo">${logo("", 40)}</span>
-          <div>
-            <p class="cc-name">${s.name}</p>
-            <span class="cc-open"><span class="dot"></span>${t("Buka sekarang", "Open now")}</span>
-          </div>
-        </div>
-        <div class="cc-rows">
-          <div class="cc-row"><span class="cc-ic">${ic("pin")}</span><div>${t("Alamat", "Address", "p", 'class="cc-k"')}${t(s.address[0], s.address[1], "p", 'class="cc-v"')}</div></div>
-          <div class="cc-row"><span class="cc-ic">${ic("clock")}</span><div>${t("Waktu operasi", "Opening hours", "p", 'class="cc-k"')}${t("24 jam, 7 hari seminggu", "24 hours, 7 days a week", "p", 'class="cc-v"')}</div></div>
-          <div class="cc-row"><span class="cc-ic">${ic("phone")}</span><div>${t("Telefon", "Phone", "p", 'class="cc-k"')}<p class="cc-v"><a href="tel:${s.tel}">${s.phone}</a></p></div></div>
-        </div>
-        <div class="cc-actions">
-          <a class="btn btn-soft" href="${s.directions}" target="_blank" rel="noopener">${ic("nav")}${t("Arah", "Directions")}</a>
-          <a class="btn btn-brand" href="${s.chat}">${ic("chat")}${t("Temujanji", "Appointment")}</a>
-        </div>
-      </aside>
-      <span class="float-badge fb-1">${ic("star")}<b>4.9</b> Google</span>
-      <span class="float-badge fb-2">${ic("scan")}X-Ray · Ultrasound · ECG</span>
+    <div class="hero-art">
+      <figure class="arch"><img src="media/${s.heroImg[0]}" width="576" height="690" fetchpriority="high" decoding="async" alt="${esc(s.heroImg[1])}" /></figure>
+      <figure class="hero-round"><img src="media/g-doktor.webp" width="576" height="690" decoding="async" alt="${esc("Pasukan Klinik Hijraa")}" /></figure>
+      <span class="float-badge fb-1">${ic("star")}<b>4.9</b> · ${s.reviews} Google</span>
+      <span class="float-badge fb-2">${ic("users")}${t(s.stamp[0], s.stamp[1])}</span>
     </div>
   </div>
+  <div class="band" aria-hidden="true"></div>
 </section>
 
 <!-- ═══ QUICK FACTS ═══ -->
@@ -388,30 +388,29 @@ ${sprite}
   </div>
 </div>
 
-<!-- ═══ ABOUT ═══ -->
+<!-- ═══ ABOUT: the team, then the story ═══ -->
 <section class="sec" id="about">
-  <div class="wrap about-grid">
-    <div class="about-visual rv" aria-hidden="true">
-      <svg class="av-ecg" viewBox="0 0 400 120" preserveAspectRatio="none"><polyline points="0,70 110,70 128,70 140,40 152,98 166,22 180,86 192,70 236,70 248,58 258,78 268,70 400,70" /></svg>
-      <span class="av-heart"><svg viewBox="0 0 24 24"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef4b2f"/><stop offset="1" stop-color="#8f1d1d"/></linearGradient></defs><path fill="url(#hg)" d="M12 21.6C5 16.2 2 12.6 2 8.6 2 5.5 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.6C13 4 14.7 3 16.6 3 19.6 3 22 5.5 22 8.6c0 4-3 7.6-10 13Z"/></svg></span>
-      <div class="av-body">
-        ${t("Rawatan mesra, sepanjang masa.", "Friendly care, around the clock.", "p", 'class="av-quote"')}
-        <div class="av-chips">
-          ${t(s.since[0], s.since[1], "span", 'class="av-chip"')}
-          ${t(s.group[0], s.group[1], "span", 'class="av-chip"')}
-        </div>
+  <div class="wrap">
+    <figure class="team-hero rv">
+      <img src="media/team.webp" width="990" height="385" loading="lazy" decoding="async" alt="${esc("Pasukan Klinik Hijraa Dungun & Paka")}" />
+      ${t("Pasukan Hijraa Dungun & Paka — jamuan akhir tahun, Disember 2026", "The Hijraa Dungun & Paka team — year-end gathering, December 2026", "figcaption")}
+      ${t(s.stamp[0], s.stamp[1], "span", 'class="stamp" aria-hidden="true"')}
+    </figure>
+    <div class="about-grid">
+      <div class="rv">
+        ${t("Tentang Kami", "About Us", "span", 'class="eyebrow"')}
+        ${th("Lebih daripada klinik — kami <em>jiran</em> anda", "More than a clinic — we're your <em>neighbours</em>", "h2", 'class="h2"')}
       </div>
-    </div>
-    <div class="rv">
-      ${t("Tentang Kami", "About Us", "span", 'class="eyebrow"')}
-      ${t("Klinik perubatan 24 jam yang anda boleh percaya", "A 24-hour clinic you can trust", "h2", 'class="h2"')}
-      ${t(s.about[0], s.about[1], "p", 'class="intro"')}
-      <ul class="checks">
-        <li><span class="ck">${ic("check")}</span><p>${t("Buka 24 jam setiap hari.", "Open 24 hours, every day.", "b")} ${t("Termasuk hujung minggu & cuti umum — tiada temujanji diperlukan.", "Including weekends & public holidays — no appointment needed.")}</p></li>
-        <li><span class="ck">${ic("check")}</span><p>${t("Kemudahan diagnostik di tempat.", "On-site diagnostics.", "b")} ${t("X-Ray, ultrasound dan ECG untuk diagnosis pantas & tepat.", "X-Ray, ultrasound and ECG for fast, accurate diagnosis.")}</p></li>
-        <li><span class="ck">${ic("check")}</span><p>${t("Diterima oleh banyak panel.", "Accepted by many panels.", "b")} ${t(s.panelPoint[0], s.panelPoint[1])}</p></li>
-      </ul>
-      <a class="text-link" href="#services">${t("Lihat perkhidmatan", "View services")}${ic("arrow")}</a>
+      <div class="rv" style="--d:1">
+        ${t(s.about[0], s.about[1], "p", 'class="intro"')}
+        <ul class="checks">
+          <li><span class="ck">${ic("check")}</span><p>${t("Buka 24 jam setiap hari.", "Open 24 hours, every day.", "b")} ${t("Termasuk hujung minggu & cuti umum — tiada temujanji diperlukan.", "Including weekends & public holidays — no appointment needed.")}</p></li>
+          <li><span class="ck">${ic("check")}</span><p>${t("Kemudahan diagnostik di tempat.", "On-site diagnostics.", "b")} ${t("X-Ray, ultrasound dan ECG untuk diagnosis pantas & tepat.", "X-Ray, ultrasound and ECG for fast, accurate diagnosis.")}</p></li>
+          <li><span class="ck">${ic("check")}</span><p>${t("Diterima oleh banyak panel.", "Accepted by many panels.", "b")} ${t(s.panelPoint[0], s.panelPoint[1])}</p></li>
+          <li><span class="ck">${ic("check")}</span><p>${t("Turun padang bersama komuniti.", "Out in the community.", "b")} ${t("Saringan kesihatan, vaksinasi di sekolah dan program khatan untuk keluarga setempat.", "Health screenings, school vaccinations and circumcision days for local families.")}</p></li>
+        </ul>
+        <a class="text-link" href="#komuniti">${t("Lihat aktiviti komuniti kami", "See our community work")}${ic("arrow")}</a>
+      </div>
     </div>
   </div>
 </section>
@@ -421,7 +420,7 @@ ${sprite}
   <div class="wrap">
     <div class="sec-head center rv">
       ${t("Perkhidmatan", "Services", "span", 'class="eyebrow"')}
-      ${t("Rawatan lengkap di bawah satu bumbung", "Complete care under one roof", "h2", 'class="h2"')}
+      ${th("Rawatan lengkap di bawah <em>satu bumbung</em>", "Complete care under <em>one roof</em>", "h2", 'class="h2"')}
       ${t("Daripada kecemasan hingga saringan kesihatan, kami menyediakan pelbagai perkhidmatan perubatan untuk seluruh keluarga.",
         "From emergencies to health screening, we offer a wide range of medical services for the whole family.", "p", 'class="intro"')}
     </div>
@@ -440,12 +439,41 @@ ${sprite}
   </div>
 </section>
 
+<!-- ═══ COMMUNITY ═══ -->
+<section class="sec" id="komuniti">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      ${t("Bersama Komuniti", "In the Community", "span", 'class="eyebrow"')}
+      ${th("Turun padang, <em>bukan sekadar</em> di klinik", "Out in town, <em>not just</em> in the clinic", "h2", 'class="h2"')}
+      ${t("Kami membesar bersama Dungun dan Paka — di sekolah, di padang dan di majlis komuniti.",
+        "We grow with Dungun and Paka — at schools, on the field and at community events.", "p", 'class="intro"')}
+    </div>
+    <div class="com-grid">
+      ${EVENTS.map(([img, [dm, de], [hm, he], [pm, pe]], n) => `<article class="com rv" style="--d:${n % 3}">
+        <div class="com-img"><img src="media/${img}" width="576" height="690" loading="lazy" decoding="async" alt="${esc(hm)}" /></div>
+        <div class="com-body">${t(dm, de, "span", 'class="com-date"')}${t(hm, he, "h3")}${t(pm, pe, "p")}</div>
+      </article>`).join("\n      ")}
+    </div>
+    <div class="follow rv">
+      ${t("Ikuti aktiviti kami:", "Follow what we do:", "span", 'class="also-l"')}
+      ${s.social.map(([i, label, url]) => `<a class="chip" href="${url}" target="_blank" rel="noopener">${ic(i)}${label}</a>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VIDEO (deep-sea band) ═══ -->
+<div class="sea">
+  ${WAVE("wave-top")}
+  ${videoSection(HOME_VIDEOS)}
+  ${WAVE("wave-bot")}
+</div>
+
 <!-- ═══ DOCTORS ═══ -->
 <section class="sec" id="doctors">
   <div class="wrap">
     <div class="sec-head center rv">
       ${t("Pasukan Kami", "Our Team", "span", 'class="eyebrow"')}
-      ${t("Berjumpa doktor berdaftar kami", "Meet our registered doctors", "h2", 'class="h2"')}
+      ${th("Berjumpa <em>doktor</em> kami", "Meet our <em>doctors</em>", "h2", 'class="h2"')}
       ${t("Pasukan 7 doktor perubatan berdaftar dengan Majlis Perubatan Malaysia (MMC), bersedia membantu anda sepanjang masa.",
         "A team of 7 doctors registered with the Malaysian Medical Council (MMC), ready to help you around the clock.", "p", 'class="intro"')}
     </div>
@@ -461,36 +489,6 @@ ${sprite}
     </div>
   </div>
 </section>
-
-<!-- ═══ GALLERY ═══ -->
-<section class="sec sec-soft" id="gallery">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      ${t("Galeri", "Gallery", "span", 'class="eyebrow"')}
-      ${t("Di sebalik tabir Hijraa", "Behind the scenes at Hijraa", "h2", 'class="h2"')}
-      ${t("Pasukan kami sentiasa berlatih, dan turun ke komuniti di sekitar Dungun dan Paka.",
-        "Our team keeps training, and gets out into the community around Dungun and Paka.", "p", 'class="intro"')}
-    </div>
-    <figure class="team-photo rv">
-      <img src="media/team.webp" width="990" height="385" loading="lazy" decoding="async" alt="${esc("Pasukan Klinik Hijraa Dungun & Paka")}" />
-      ${t("Pasukan Hijraa Dungun & Paka — jamuan akhir tahun, Disember 2026", "The Hijraa Dungun & Paka team — year-end gathering, December 2026", "figcaption")}
-    </figure>
-    <div class="gal-grid">
-      ${GALLERY.map(([f, w, h, ms, en], n) => `<figure class="gal rv" style="--d:${n % 3}">
-        <img src="media/${f}" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${esc(ms)}" />
-        ${t(ms, en, "figcaption")}
-      </figure>`).join("\n      ")}
-    </div>
-    <div class="follow rv">
-      ${t("Ikuti kami:", "Follow us:", "span", 'class="also-l"')}
-      ${s.social.map(([i, label, url]) => `<a class="chip" href="${url}" target="_blank" rel="noopener">${ic(i)}${label}</a>`).join("\n      ")}
-    </div>
-  </div>
-</section>
-
-<!-- ═══ VIDEO ═══ -->
-${videoSection(HOME_VIDEOS)}
-
 <!-- ═══ PANELS ═══ -->
 <section class="sec sec-soft" id="panels">
   <div class="wrap">
@@ -638,369 +636,8 @@ ${videoSection(HOME_VIDEOS)}
 
 /* ──────────────────────────────── styles ──────────────────────────────── */
 
-const CSS = `
-:root{
-  --brand:#0017e4;--brand-ink:#0010a8;--brand-50:#eef1ff;--brand-100:#dfe4ff;--brand-200:#bcc7ff;
-  --navy:#0b1437;--ink:#1c2541;--body:#47506b;--muted:#6a7390;--line:#e5e8f1;--soft:#f5f7fc;
-  --red:#d82b05;--cyan:#00c9d4;--lime:#a8eb43;
-  --chat:#15803d;--chat-ink:#166534;--chat-fab:#16a34a;
-  --shadow-sm:0 1px 2px rgba(11,20,55,.06),0 2px 6px rgba(11,20,55,.05);
-  --shadow:0 18px 40px -20px rgba(11,20,55,.28);
-  --shadow-lg:0 34px 70px -30px rgba(11,20,55,.38);
-  --hdr:64px;--maxw:1180px;
-}
-@media(min-width:960px){:root{--hdr:76px}}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 14px);-webkit-text-size-adjust:100%}
-body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-@media(min-width:960px){body{padding-bottom:0}}
-img,svg{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-h1,h2,h3,h4,p{margin:0}
-h1,h2,h3{color:var(--navy);letter-spacing:-.025em;line-height:1.12}
-ul{margin:0;padding:0;list-style:none}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
-@media(min-width:768px){.wrap{padding:0 32px}}
-.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-:focus-visible{outline:3px solid var(--brand-200);outline-offset:2px;border-radius:10px}
-.skip{position:absolute;left:-9999px;top:10px;z-index:100;background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700}
-.skip:focus{left:12px}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;font-size:.98rem;line-height:1.1;padding:13px 20px;border-radius:14px;border:1.5px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease}
-.btn:active{transform:scale(.98)}
-.btn-lg{padding:16px 24px;font-size:1.04rem;border-radius:16px}
-.btn-chat{background:var(--chat);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 24px -12px rgba(21,128,61,.8)}
-.btn-chat:hover{background:var(--chat-ink)}
-.btn-brand{background:var(--brand);color:#fff;box-shadow:0 12px 24px -12px rgba(0,23,228,.7)}
-.btn-brand:hover{background:var(--brand-ink)}
-.btn-line{background:#fff;color:var(--navy);border-color:var(--line)}
-.btn-line:hover{border-color:var(--brand-200);color:var(--brand)}
-.btn-soft{background:var(--brand-50);color:var(--brand)}
-.btn-soft:hover{background:var(--brand-100)}
-.btn-white{background:#fff;color:var(--navy)}
-.btn-white:hover{box-shadow:0 12px 26px -12px rgba(0,0,0,.45)}
-.btn-ghost-light{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.28)}
-.btn-ghost-light:hover{background:rgba(255,255,255,.18)}
-
-/* header */
-.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
-.hdr.scrolled{border-color:var(--line);box-shadow:0 10px 30px -22px rgba(11,20,55,.45)}
-.hdr-in{height:var(--hdr);display:flex;align-items:center;gap:12px}
-.logo-img{height:40px;width:auto}
-@media(min-width:960px){.logo-img{height:46px}}
-.nav{display:none;margin-left:auto;gap:2px}
-.nav a{padding:9px 12px;border-radius:10px;font-weight:600;font-size:.94rem;color:var(--body);transition:color .15s,background .15s}
-.nav a:hover{color:var(--brand);background:var(--brand-50)}
-.hdr-act{margin-left:auto;display:flex;align-items:center;gap:8px}
-@media(min-width:1080px){.nav{display:flex}.hdr-act{margin-left:10px}}
-.lang{display:inline-flex;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:999px}
-.lang button{border:0;background:none;font:inherit;font-weight:800;font-size:.72rem;letter-spacing:.04em;color:var(--muted);padding:6px 10px;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
-.hdr-call{display:none;padding:11px 16px;font-size:.92rem}
-@media(min-width:640px){.hdr-call{display:inline-flex}}
-.menu-btn{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
-@media(min-width:1080px){.menu-btn{display:none}}
-.sheet{position:fixed;top:var(--hdr);left:0;right:0;z-index:39;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);padding:6px 20px 20px;max-height:calc(100dvh - var(--hdr));overflow:auto;animation:drop .22s ease}
-.sheet[hidden]{display:none}
-@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
-.sheet-link{display:flex;align-items:center;justify-content:space-between;padding:15px 4px;border-bottom:1px solid var(--line);font-weight:700;font-size:1.02rem;color:var(--navy)}
-.sheet-link .ic{color:var(--muted);width:18px;height:18px}
-.sheet-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-
-/* hero */
-.hero{position:relative;overflow:hidden;padding:26px 0 72px;background:linear-gradient(180deg,#f2f5ff 0%,#f8f9ff 55%,#fff 100%)}
-@media(min-width:960px){.hero{padding:72px 0 120px}}
-.hero-bg{position:absolute;inset:0;pointer-events:none}
-.hero-bg::before{content:"";position:absolute;width:620px;height:620px;right:-220px;top:-260px;border-radius:50%;background:radial-gradient(circle,rgba(0,23,228,.14),transparent 64%)}
-.hero-bg::after{content:"";position:absolute;width:520px;height:520px;left:-240px;top:140px;border-radius:50%;background:radial-gradient(circle,rgba(0,201,212,.16),transparent 64%)}
-.hero-grid{position:relative;display:grid;gap:40px;align-items:center}
-.hero-grid>*{min-width:0}
-@media(min-width:960px){.hero-grid{grid-template-columns:1.08fr .92fr;gap:64px}}
-.hero-copy>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-.hero-copy>:nth-child(2){animation-delay:.05s}.hero-copy>:nth-child(3){animation-delay:.1s}.hero-copy>:nth-child(4){animation-delay:.15s}.hero-copy>:nth-child(5){animation-delay:.2s}.hero-copy>:nth-child(6){animation-delay:.25s}
-/* transform only: the headline is readable from the first frame (and counts for page speed) */
-@keyframes rise{from{transform:translateY(12px)}}
-.status{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);font-weight:700;font-size:.83rem;color:#166534}
-.dot{position:relative;width:9px;height:9px;border-radius:50%;background:#22c55e;flex:none}
-.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:ping 1.9s cubic-bezier(0,0,.2,1) infinite}
-@keyframes ping{75%,100%{transform:scale(2.6);opacity:0}}
-.kicker{margin-top:18px;font-weight:700;font-size:.9rem;color:var(--muted);letter-spacing:.01em}
-.hero h1{margin-top:6px;font-size:clamp(2.25rem,8vw,4.1rem);font-weight:800;letter-spacing:-.04em;line-height:1.03}
-.hero h1 em{font-style:normal;color:var(--brand);white-space:nowrap;background:linear-gradient(transparent 70%,rgba(0,201,212,.28) 70%,rgba(168,235,67,.32) 92%,transparent 92%)}
-.hero h1 .town{display:inline-block}
-.lead{margin-top:18px;font-size:1.06rem;color:var(--body);max-width:35rem}
-@media(min-width:960px){.lead{font-size:1.16rem}}
-.cta-row{display:flex;flex-direction:column;gap:12px;margin-top:28px}
-@media(min-width:520px){.cta-row{flex-direction:row;flex-wrap:wrap}}
-.proof{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:28px;font-size:.92rem;color:var(--body)}
-.proof li{display:inline-flex;align-items:center;gap:8px}
-.proof .ic{width:18px;height:18px;color:var(--brand)}
-.proof b{color:var(--navy)}
-.stars{display:inline-flex;gap:1px;color:#f5a524}
-.stars .ic{width:15px;height:15px;color:#f5a524}
-
-/* clinic card */
-.card-zone{position:relative;max-width:500px;width:100%;justify-self:center}
-.card-zone::before{content:"";position:absolute;inset:18px -14px -16px 22px;border-radius:30px;background:linear-gradient(135deg,rgba(0,23,228,.16),rgba(0,201,212,.14));transform:rotate(3deg);z-index:0}
-.clinic-card{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:var(--shadow-lg)}
-@media(min-width:960px){.clinic-card{padding:28px}}
-.cc-top{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.cc-logo{width:64px;height:64px;border-radius:18px;background:var(--soft);display:grid;place-items:center;flex:none}
-.cc-logo img{width:46px;height:auto}
-.cc-name{font-weight:800;color:var(--navy);font-size:1.06rem;line-height:1.25;letter-spacing:-.01em}
-.cc-open{margin-top:7px;display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;color:#166534;background:#ecfdf3;padding:4px 10px 4px 9px;border-radius:999px}
-.cc-rows{margin:4px 0 0}
-.cc-row{display:flex;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
-.cc-row:last-child{border-bottom:0}
-.cc-ic{width:40px;height:40px;border-radius:12px;background:var(--brand-50);color:var(--brand);display:grid;place-items:center;flex:none}
-.cc-ic .ic{width:19px;height:19px}
-.cc-k{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.cc-v{margin:3px 0 0;font-weight:600;color:var(--ink);font-size:.94rem;line-height:1.45}
-.cc-v a{color:var(--brand)}
-.cc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.cc-actions .btn{padding:13px 12px;font-size:.94rem}
-.float-badge{position:absolute;z-index:2;display:none;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-weight:700;font-size:.84rem;color:var(--navy);white-space:nowrap;animation:bob 6s ease-in-out infinite}
-.float-badge .ic{width:17px;height:17px;color:var(--brand)}
-.fb-1 .ic{color:#f5a524}
-.fb-1{top:-20px;right:20px}
-.fb-2{bottom:-22px;left:-26px;animation-delay:-3s}
-@media(min-width:960px){.float-badge{display:inline-flex}}
-@keyframes bob{50%{transform:translateY(-6px)}}
-
-/* quick facts */
-.stats{position:relative;z-index:2;margin-top:-38px}
-.stats-card{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
-.stat{padding:16px 16px 18px;font-size:.84rem;color:var(--muted);line-height:1.35}
-.stat:nth-child(odd){border-right:1px solid var(--line)}
-.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-.stat b{display:block;font-size:1.65rem;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.15;margin-bottom:2px}
-.stat b small{font-size:.7em;color:#f5a524;margin-left:2px}
-@media(min-width:860px){.stats-card{grid-template-columns:repeat(4,1fr)}.stat{padding:24px 26px;font-size:.9rem}.stat:nth-child(-n+2){border-bottom:0}.stat:not(:last-child){border-right:1px solid var(--line)}.stat b{font-size:2rem}}
-
-/* sections */
-.sec{padding:72px 0}
-@media(min-width:960px){.sec{padding:108px 0}}
-.sec-soft{background:var(--soft)}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
-.eyebrow::before{content:"";width:20px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--brand),var(--cyan))}
-.sec-head{max-width:44rem}
-.sec-head.center{margin:0 auto;text-align:center}
-.sec-head.center .eyebrow::after{content:"";width:20px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--brand))}
-.h2{margin-top:12px;font-size:clamp(1.8rem,5vw,2.75rem);font-weight:800}
-.intro{margin-top:14px;font-size:1.04rem;color:var(--body)}
-
-/* about */
-.about-grid{display:grid;gap:40px;align-items:center}
-@media(min-width:960px){.about-grid{grid-template-columns:.92fr 1.08fr;gap:72px}}
-.about-visual{position:relative;overflow:hidden;isolation:isolate;min-height:320px;border-radius:28px;padding:26px;display:flex;align-items:flex-end;color:#fff;background:radial-gradient(120% 100% at 100% 0%,#3a5bff 0%,var(--brand) 42%,#0a137a 100%)}
-@media(min-width:960px){.about-visual{min-height:440px;padding:34px}}
-.about-visual::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%)}
-.av-ecg{position:absolute;left:0;right:0;top:28%;width:100%;height:120px;z-index:-1}
-.av-ecg polyline{fill:none;stroke:#7fe9f0;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;opacity:.7;stroke-dasharray:900;stroke-dashoffset:900;animation:trace 3.4s ease-out .3s forwards}
-@keyframes trace{to{stroke-dashoffset:0}}
-.av-heart{position:absolute;top:24px;right:24px;width:60px;height:60px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 18px 40px -16px rgba(0,0,0,.5)}
-.av-heart svg{width:32px;height:32px}
-.av-quote{font-size:clamp(1.55rem,4.2vw,2.3rem);font-weight:800;line-height:1.12;letter-spacing:-.03em;max-width:15ch}
-.av-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.av-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);padding:7px 12px;border-radius:999px;font-weight:700;font-size:.8rem;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.checks{display:grid;gap:16px;margin-top:26px}
-.checks li{display:flex;gap:14px;align-items:flex-start;color:var(--body)}
-.checks b{color:var(--navy)}
-.ck{width:28px;height:28px;border-radius:9px;background:#e8f8ee;color:#15803d;display:grid;place-items:center;flex:none;margin-top:1px}
-.ck .ic{width:16px;height:16px;stroke-width:2.6}
-.text-link{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-weight:800;color:var(--brand)}
-.text-link .ic{width:18px;height:18px;transition:transform .2s}
-.text-link:hover .ic{transform:translateX(4px)}
-
-/* services */
-.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
-@media(min-width:900px){.svc-grid{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}}
-.svc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 16px 20px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
-@media(min-width:900px){.svc{padding:26px 22px 28px}}
-.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand-100)}
-.svc-ic{width:46px;height:46px;border-radius:14px;background:var(--brand-50);color:var(--brand);display:grid;place-items:center}
-.svc-ic .ic{width:23px;height:23px}
-.svc.red .svc-ic{background:#fff0eb;color:var(--red)}
-.svc h3{margin-top:14px;font-size:1rem;font-weight:800;letter-spacing:-.01em}
-.svc p{margin-top:5px;font-size:.87rem;color:var(--muted);line-height:1.45}
-.also{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:30px}
-.also-l{font-weight:800;color:var(--navy);font-size:.9rem;margin-right:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:.86rem;color:var(--ink)}
-.chip .ic{width:15px;height:15px;color:var(--brand)}
-
-/* doctors */
-.doc-grid{display:grid;gap:10px;margin-top:34px}
-@media(min-width:640px){.doc-grid{grid-template-columns:1fr 1fr;gap:12px}}
-@media(min-width:960px){.doc-grid{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}}
-.doc{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;transition:transform .25s ease,box-shadow .25s ease}
-.doc:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-@media(min-width:960px){.doc{flex-direction:column;text-align:center;padding:28px 18px 24px}}
-.doc-av{width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:1.02rem;letter-spacing:.03em;color:#fff;background:linear-gradient(135deg,var(--brand),#5b72ff)}
-.doc-av.av1{background:linear-gradient(135deg,#0891b2,#2563eb)}
-.doc-av.av2{background:linear-gradient(135deg,#1e3a8a,#3b82f6)}
-.doc-av.av3{background:linear-gradient(135deg,#0d9488,#0ea5e9)}
-@media(min-width:960px){.doc-av{width:78px;height:78px;font-size:1.4rem}}
-.doc h3{font-size:.97rem;font-weight:800;line-height:1.3;letter-spacing:-.01em}
-.doc p{font-size:.85rem;color:var(--muted);margin-top:2px}
-.mmc{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:.73rem;font-weight:800;color:var(--brand);background:var(--brand-50);padding:4px 10px 4px 7px;border-radius:999px}
-.mmc .ic{width:14px;height:14px}
-.doc-more{background:linear-gradient(135deg,var(--brand-50),#effcfd);border-style:dashed;border-color:var(--brand-200)}
-.doc-more .doc-av{background:#fff;color:var(--brand)}
-.doc-more .doc-av .ic{width:24px;height:24px}
-.doc-more h3{color:var(--brand)}
-@media(min-width:960px){.doc-more{justify-content:center}}
-
-/* panels */
-.panel-box{margin:34px auto 0;max-width:62rem;background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:var(--shadow-sm)}
-@media(min-width:960px){.panel-box{padding:34px;margin-top:48px}}
-.panel-box .chips{justify-content:center}
-.chip-hot{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:800}
-.chip-hot .ic{color:#fff}
-.chip-more{background:transparent;border-style:dashed;color:var(--muted)}
-.panel-note{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted);text-align:left}
-.panel-note .ic{color:var(--brand)}
-
-/* faq */
-/* phones: heading, the questions, then the "still have a question" box; wide screens: heading + box stick beside the questions */
-.faq-grid{display:flex;flex-direction:column}
-.faq-side{display:contents}
-.faq-side .eyebrow{align-self:flex-start}
-.faq-list{order:1;margin-top:28px}
-.ask{order:2}
-@media(min-width:960px){.ask{margin-top:26px}.faq-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:64px;align-items:start}.faq-side{display:block;position:sticky;top:calc(var(--hdr) + 28px)}.faq-list{margin-top:0}}
-.ask{margin-top:18px;border-radius:24px;padding:24px;color:#fff;background:radial-gradient(120% 120% at 0% 0%,#22307a 0%,var(--navy) 60%)}
-.ask-t{font-weight:800;font-size:1.15rem}
-.ask-s{margin-top:4px;color:#c3c9de;font-size:.93rem}
-.ask-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.ask-cta .btn{padding:12px 10px;font-size:.92rem}
-.qa{background:#fff;border:1px solid var(--line);border-radius:18px;transition:border-color .2s,box-shadow .2s}
-.qa+.qa{margin-top:10px}
-.qa[open]{border-color:var(--brand-100);box-shadow:var(--shadow-sm)}
-.qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;font-weight:700;color:var(--navy);font-size:1rem;line-height:1.4}
-.qa summary::-webkit-details-marker{display:none}
-.pm{width:30px;height:30px;border-radius:50%;background:var(--brand-50);color:var(--brand);display:grid;place-items:center;flex:none;transition:transform .25s ease,background .2s,color .2s}
-.pm .ic{width:16px;height:16px;stroke-width:2.4}
-.qa[open] .pm{transform:rotate(45deg);background:var(--brand);color:#fff}
-.faq-answer{padding:0 20px 20px;color:var(--body);font-size:.96rem}
-
-/* location */
-.loc-grid{display:grid;gap:18px;margin-top:30px}
-@media(min-width:960px){.loc-grid{grid-template-columns:1fr 1.12fr;gap:28px;margin-top:44px}}
-.loc-side{display:grid;gap:14px;align-content:start}
-.loc-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:6px 20px 20px}
-.loc-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.loc-row:nth-child(3){border-bottom:0}
-.loc-row h3{font-size:.95rem;font-weight:800;letter-spacing:-.01em}
-.loc-row p{margin-top:2px;color:var(--body);font-size:.94rem;overflow-wrap:anywhere}
-.loc-row a{color:var(--brand);font-weight:600}
-.loc-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.loc-actions .btn{padding:13px 10px;font-size:.93rem}
-.areas{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px}
-.areas h3{font-size:1rem;font-weight:800}
-.areas p{margin-top:4px;font-size:.9rem;color:var(--muted)}
-.areas .chips{margin-top:12px}
-.areas .chip{background:var(--soft)}
-.sister{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:linear-gradient(135deg,#fff 0%,var(--brand-50) 100%);border:1px solid var(--brand-100);transition:transform .2s,box-shadow .2s}
-.sister:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.sister-t{flex:1;min-width:0}
-.sister-t small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.sister-t b{display:block;color:var(--navy);font-weight:800;margin-top:1px}
-.sister-t span{display:block;font-size:.86rem;color:var(--muted)}
-.sister>.ic{color:var(--brand)}
-.map{position:relative;min-height:320px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#e9edf6;box-shadow:var(--shadow-sm)}
-.map iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
-@media(min-width:960px){.map{min-height:460px}}
-
-/* call to action */
-.cta{padding:72px 0}
-@media(min-width:960px){.cta{padding:96px 0}}
-.cta-box{position:relative;overflow:hidden;isolation:isolate;border-radius:30px;padding:44px 22px;text-align:center;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#2f4bff 0%,var(--brand) 38%,#0a137a 100%)}
-@media(min-width:960px){.cta-box{padding:72px 48px}}
-.cta-box::before{content:"";position:absolute;width:380px;height:380px;right:-120px;top:-150px;border-radius:50%;background:radial-gradient(circle,rgba(0,201,212,.45),transparent 65%);z-index:-1}
-.cta-box::after{content:"";position:absolute;width:360px;height:360px;left:-140px;bottom:-190px;border-radius:50%;background:radial-gradient(circle,rgba(168,235,67,.32),transparent 65%);z-index:-1}
-.cta-box h2{color:#fff;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800}
-.cta-box p{margin:14px auto 0;max-width:34rem;color:#d8deff;font-size:1.04rem}
-.cta-box .cta-row{justify-content:center}
-
-/* footer */
-.foot{background:var(--navy);color:#b3bbd3;padding:56px 0 30px;font-size:.93rem}
-.foot-grid{display:grid;gap:34px}
-@media(min-width:860px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr;gap:48px}}
-.foot-logo{display:inline-flex;background:#fff;border-radius:16px;padding:10px 14px}
-.foot-logo img{height:40px;width:auto}
-.foot-about{margin-top:16px;max-width:24rem;line-height:1.7}
-.social{display:flex;gap:10px;margin-top:18px}
-.social a{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.08);color:#e7ebf7;display:grid;place-items:center;transition:background .2s}
-.social a:hover{background:var(--brand)}
-.foot h4{color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
-.foot ul{display:grid;gap:11px}
-.foot li a,.foot li span{display:inline-flex;align-items:center;gap:10px;transition:color .15s}
-.foot li .ic{width:17px;height:17px;color:#7f8bb0}
-.foot a:hover{color:#fff}
-.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:.8rem;color:#8790ab}
-
-/* phone action bar + desktop chat button */
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -12px 30px -20px rgba(11,20,55,.4)}
-.mbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:15px;background:var(--soft);color:var(--navy);font-weight:700;font-size:.76rem}
-.mbar a .ic{width:20px;height:20px;color:var(--brand)}
-.mbar .mbar-chat{flex-direction:row;gap:9px;background:var(--chat);color:#fff;font-size:1rem;font-weight:800;box-shadow:0 10px 22px -12px rgba(21,128,61,.9)}
-.mbar .mbar-chat .ic{color:#fff;width:22px;height:22px}
-@media(min-width:960px){.mbar{display:none}}
-.fab{display:none}
-@media(min-width:960px){
-  .fab{position:fixed;right:26px;bottom:26px;z-index:45;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--chat-fab);color:#fff;box-shadow:0 18px 34px -12px rgba(22,163,74,.75);transition:transform .2s}
-  .fab:hover{transform:scale(1.07)}
-  .fab .ic{width:30px;height:30px}
-  .fab-tip{position:absolute;right:74px;top:50%;transform:translateY(-50%) translateX(6px);background:var(--navy);color:#fff;font-weight:700;font-size:.84rem;padding:8px 12px;border-radius:10px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-  .fab:hover .fab-tip,.fab:focus-visible .fab-tip{opacity:1;transform:translateY(-50%)}
-}
-
-/* the smallest phones (320 px): paired buttons stack, labels may wrap */
-.cc-actions .btn,.loc-actions .btn,.ask-cta .btn,.sheet-cta .btn{white-space:normal;text-align:center}
-@media(max-width:359px){.cc-actions,.loc-actions,.ask-cta,.sheet-cta{grid-template-columns:1fr}.mbar{gap:6px;padding-left:8px;padding-right:8px}.mbar a{font-size:.7rem}.mbar .mbar-chat{font-size:.92rem;gap:7px}}
-
-/* gallery & videos (photos and TikToks from the clinic's own social pages) */
-.team-photo{margin:32px auto 0;max-width:990px;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
-.team-photo img{display:block;width:100%;height:auto;aspect-ratio:990/385;object-fit:cover}
-.team-photo figcaption,.gal figcaption{padding:12px 16px;font-size:.88rem;font-weight:600;color:var(--body)}
-.gal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:990px;margin:14px auto 0}
-@media(min-width:768px){.gal-grid{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}}
-.team-photo + .gal-grid{margin-top:16px}
-.gal{margin:0;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line)}
-.gal img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.gal figcaption{padding:10px 12px;font-size:.8rem;line-height:1.35}
-@media(min-width:768px){.gal figcaption{padding:12px 14px;font-size:.86rem}}
-.follow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:26px}
-.follow .chip .ic{width:16px;height:16px;color:var(--brand)}
-.follow .chip:hover{border-color:var(--brand-200);color:var(--brand)}
-.vid-grid{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:14px;margin:32px -20px 0;padding:0 20px 6px;scroll-padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.vid-grid::-webkit-scrollbar{display:none}
-@media(min-width:600px){.vid-grid{grid-auto-columns:38%}}
-@media(min-width:768px){.vid-grid{margin:32px -32px 0;padding:0 32px 6px;scroll-padding:0 32px}}
-@media(min-width:960px){.vid-grid{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);margin:32px 0 0;padding:0;overflow:visible}}
-@media(min-width:960px){.vid-grid:not(.v6){max-width:760px;margin-left:auto;margin-right:auto}}
-@media(min-width:1180px){.vid-grid.v6{grid-template-columns:repeat(6,1fr)}}
-.vid{margin:0;scroll-snap-align:start}
-.vid-play,.vid video{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--navy);border:0;object-fit:cover}
-.vid-play img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.vid-play:hover img{transform:scale(1.03)}
-.vid-play::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,20,55,.45))}
-.vid-btn{position:absolute;left:50%;top:50%;z-index:1;display:grid;place-items:center;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--brand);box-shadow:0 10px 26px -8px rgba(11,20,55,.6);transition:transform .2s}
-.vid-play:hover .vid-btn{transform:scale(1.08)}
-.vid-btn .ic{width:26px;height:26px;margin-left:3px}
-.vid figcaption{margin-top:10px;font-size:.88rem;font-weight:700;color:var(--navy);line-height:1.35}
-.vid-tt{display:inline-flex;align-items:center;gap:3px;margin-left:2px;font-size:.76rem;font-weight:700;color:var(--muted);white-space:nowrap}
-.vid-tt .ic{width:12px;height:12px}
-.vid-tt:hover{color:var(--brand)}
-.vid-more{margin-top:26px;text-align:center}
-
-/* reveal on scroll (only when JavaScript runs; the page reads fine without it) */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 70ms)}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
-`;
+// The whole design lives in site.css (inlined into every page).
+const CSS = readFileSync(join(HERE, "site.css"), "utf8");
 
 /* ──────────────────────────────── script ──────────────────────────────── */
 
@@ -1237,7 +874,7 @@ const serviceLinks = (s, prefix = "") => `<div class="svc-links rv">
 function servicePage(s, p) {
   const url = `${s.url}${p.slug}/`;
   const logo = (cls, h) => `<img class="${cls}" src="../logo-hijraa.png" width="${Math.round(h * 183 / 132)}" height="${h}" alt="${esc(s.name)}" />`;
-  const NAV = [["#services", "Perkhidmatan", "Services"], ["#doctors", "Doktor", "Doctors"], ["#gallery", "Galeri", "Gallery"],
+  const NAV = [["#services", "Perkhidmatan", "Services"], ["#doctors", "Doktor", "Doctors"], ["#komuniti", "Komuniti", "Community"],
     ["#panels", "Panel", "Panels"], ["#faq", "Soalan Lazim", "FAQ"], ["#location", "Lokasi", "Location"]];
   const year = new Date().getFullYear();
   const ld = {
@@ -1277,7 +914,7 @@ ${analytics()}
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script>document.documentElement.classList.add('js')</script>
 <style>${CSS}${SVC_CSS}</style>
 </head>
