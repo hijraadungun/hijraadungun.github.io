@@ -1,20 +1,112 @@
 {
-  "updated": "2026-12-20T00:00:00.000Z",
-  "source": "manual",
+  "updated": "2026-12-20T12:36:59.005Z",
+  "source": "google-places",
   "dungun": {
     "placeId": "ChIJ39GNd7wPyDERXK_hbq4d2q0",
     "rating": 4.9,
     "count": 1525,
-    "maps": "https://www.google.com/maps/place/?q=place_id:ChIJ39GNd7wPyDERXK_hbq4d2q0",
+    "maps": "https://maps.google.com/?cid=12527357948506255196&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "writeFrom": "2027-01-07",
-    "reviews": []
+    "reviews": [
+      {
+        "name": "Adilah Rosli",
+        "profile": "https://www.google.com/maps/contrib/116618796897977603045/reviews",
+        "photo": "https://lh3.googleusercontent.com/a/ACg8ocIAa40HCax6IV9EDbb5_IhlrV-i9fGR-X6lvomca-KjxvfB4g=s128-c0x00000000-cc-rp-mo",
+        "rating": 5,
+        "text": "Sangat berpuas hati dengan layanan yang diberikan. Dari proses pendaftaran sehingga selesai rawatan, semuanya berjalan lancar. Doktor memberikan penerangan yang jelas dan staff juga sangat prihatin. Terima kasih atas servis yang baik!",
+        "time": "2026-12-15T05:19:55.832928887Z",
+        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2t4SFlsQnRRVGRHUVRsS056RjFlbnByV1UxaVJVRRAB!2m1!1s0x31c80fbc778dd1df:0xadda1dae6ee1af5c"
+      },
+      {
+        "name": "Adra Madeeha",
+        "profile": "https://www.google.com/maps/contrib/111892775662420565421/reviews",
+        "photo": "https://lh3.googleusercontent.com/a/ACg8ocJ6pNsFFv1ZH54xfagdYJM3KeOUoFAaCxr2R0aZKFbhzyLetA=s128-c0x00000000-cc-rp-mo",
+        "rating": 5,
+        "text": "Alhamdulillah, pengalaman yang sangat baik di Klinik Hijraa Dungun. Layanan daripada staf sangat mesra, persekitaran klinik selesa dan bersih. Doktor juga sangat profesional, peramah serta memberikan penerangan yang jelas dan mudah difahami.\nSangat berpuas hati dengan servis yang diberikan. Terima kasih kepada seluruh warga Klinik Hijraa atas layanan yang terbaik. Semoga terus maju jaya dan sentiasa memberikan perkhidmatan yang berkualiti kepada masyarakat. ❤️\nMemang recommended! 🌸",
+        "time": "2026-12-10T04:34:15.149772075Z",
+        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25GcFFUVmFWR05CT0VwZlZrRXpVR0pGVGkxS2FYYxAB!2m1!1s0x31c80fbc778dd1df:0xadda1dae6ee1af5c"
+      },
+      {
+        "name": "Khairul Azhar",
+        "profile": "https://www.google.com/maps/contrib/101339189458301211181/reviews",
+        "photo": "https://lh3.googleusercontent.com/a/ACg8ocL5DaV_1dBwU9zeu28IFT7i9uXa98DRd5y0-1Y71eUEmy0Rfg=s128-c0x00000000-cc-rp-mo",
+        "rating": 5,
+        "text": "Fasiliti yg first class dan layanan VIP dari para staff dan doktor. Klinik kegemaran keluarga kami dari mula-mula ianya dibuka sehingga sekarang.  Very recommended!",
+        "time": "2026-11-08T11:07:41.287027098Z",
+        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2xkd04ySTVNVmhTU0ZwUWEyOW5ZV2h3ZFc1RFlXYxAB!2m1!1s0x31c80fbc778dd1df:0xadda1dae6ee1af5c"
+      },
+      {
+        "name": "Syazwan Jamal",
+        "profile": "https://www.google.com/maps/contrib/110713058739707099695/reviews",
+        "photo": "https://lh3.googleusercontent.com/a-/ALV-UjXrndjryLiCRLp8xs3U6-TxAuKf09tCwe9cCCI6JoHsMj8FsFI=s128-c0x00000000-cc-rp-mo",
+        "rating": 5,
+        "text": "Pengalaman yang sangat baik di klinik ini. Doktor sangat professional, mesra dan mudah untuk berbincang. Staff pula sangat membantu dan layanan pun bagus. Klinik bersih, selesa dan proses pendaftaran juga mudah. Terima kasih atas servis yang terbaik!",
+        "time": "2026-09-15T09:52:05.308490656Z",
+        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tsUWRreGZSR3BoYVZkaU4xZG9kSGRoVFMxMk9WRRAB!2m1!1s0x31c80fbc778dd1df:0xadda1dae6ee1af5c"
+      },
+      {
+        "name": "Zamrlmrn",
+        "profile": "https://www.google.com/maps/contrib/105900695199318588391/reviews",
+        "photo": "https://lh3.googleusercontent.com/a/ACg8ocKfN59D4QwZa69N2fT6-JWSeFGjdSMdMAwYyA7lI4E_ZQbo=s128-c0x00000000-cc-rp-mo",
+        "rating": 5,
+        "text": "Thankyouu klinik al hijraa. Environment klinik sangat selesa, staff baik and paling penting dr sangat friendly and selesa utk berurusan. Tadi baru je selesai masuk bilik doktor 1. Semua urusan sangat teratur and memudahkan. Semoge terus maju jaya utk klinik al hijraa!",
+        "time": "2026-09-13T07:51:31.408952972Z",
+        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT21wWlpFZHdhMlkwTkhFeVR6UkVWWFo1YVVOUU9GRRAB!2m1!1s0x31c80fbc778dd1df:0xadda1dae6ee1af5c"
+      }
+    ]
   },
   "paka": {
     "placeId": "ChIJ0-BraQANyDER-y4GptFTB6Q",
     "rating": 5,
     "count": 465,
-    "maps": "https://www.google.com/maps/place/?q=place_id:ChIJ0-BraQANyDER-y4GptFTB6Q",
+    "maps": "https://maps.google.com/?cid=11819507906955849467&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "writeFrom": "",
-    "reviews": []
+    "reviews": [
+      {
+        "name": "Umi Zara",
+        "profile": "https://www.google.com/maps/contrib/116004063284098252980/reviews",
+        "photo": "https://lh3.googleusercontent.com/a-/ALV-UjXqQWsbdgvcJUT0qGQ1GiKLy3NKksc-PhXmYE0OypHmqScmHli7fQ=s128-c0x00000000-cc-rp-mo",
+        "rating": 5,
+        "text": "anak2 suka sgt dpt rawatan kt sini. selain tmpt yg luas dan selesa ia juga kids friendly.. parking pun senang. tak pergi dah klnik lain. pelanggan hijraa sejak2 bertahun2 dah",
+        "time": "2026-12-02T12:43:27.461625845Z",
+        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT21OeldGVlVZbGxrZEZwbVEyeHBUMUV6YjNWc2JVRRAB!2m1!1s0x31c80d00696be0d3:0xa40753d1a6062efb"
+      },
+      {
+        "name": "Najwa Umairah",
+        "profile": "https://www.google.com/maps/contrib/116708508871907153156/reviews",
+        "photo": "https://lh3.googleusercontent.com/a-/ALV-UjWDa2zhm69qu7SaqTwDFaw7gbq2d29uClfqHtBHI3VOfuezIcM=s128-c0x00000000-cc-rp-mo",
+        "rating": 5,
+        "text": "Servis sangat baik, staf dan doktor mesra serta penerangan yang jelas. Klinik bersih dan selesa. Pengalaman yang memuaskan, sangat recommended!",
+        "time": "2026-12-02T04:35:45.712727505Z",
+        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2kwNWEyRTNObkZEV2taWldVZzRUWEJHVGxwSU5WRRAB!2m1!1s0x31c80d00696be0d3:0xa40753d1a6062efb"
+      },
+      {
+        "name": "nur shariena",
+        "profile": "https://www.google.com/maps/contrib/106388181544631006992/reviews",
+        "photo": "https://lh3.googleusercontent.com/a/ACg8ocJF1adLaE_0NQIijtX7Tl2bd5CjcQO88pk4U4VI61ucGZwEcQ=s128-c0x00000000-cc-rp-mo",
+        "rating": 5,
+        "text": "Sangat berpuas hati dengan layanan di Klinik Hijraa. Doktor dan staf semuanya sangat mesra, baik hati, sopan dan profesional. Doktor juga sangat teliti dalam pemeriksaan serta menerangkan dengan jelas, membuatkan saya rasa selesa dan tenang sepanjang rawatan. Suasana klinik pun bersih, kemas dan selesa. Terima kasih atas layanan yang sangat baik. Memang recommended dan pasti akan datang lagi 😘 Dah banyak kali repeat ya ..",
+        "time": "2026-11-29T19:26:43.632866489Z",
+        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2s1dGN6VjNTMHhpTmxSaVp6WlJOMWhPYVhGR1VFRRAB!2m1!1s0x31c80d00696be0d3:0xa40753d1a6062efb"
+      },
+      {
+        "name": "Jasrol Alif",
+        "profile": "https://www.google.com/maps/contrib/110531999926007607984/reviews",
+        "photo": "https://lh3.googleusercontent.com/a-/ALV-UjWgzMZxI5tGPFlBwesk5J7RSWRUqhi5hiO3p0gRPKnETCF8je0=s128-c0x00000000-cc-rp-mo",
+        "rating": 5,
+        "text": "Booth Klinik Perubatan Hijraa tampil dengan konsep yang kemas, menarik dan profesional! 🌟 Petugas yang mesra, penerangan yang jelas serta promosi yang menarik menjadikan booth ini lebih menonjol. Satu usaha yang hebat dalam menyebarkan kesedaran kesihatan kepada masyarakat. Terus maju dan sukses! ❤️",
+        "time": "2026-11-28T03:34:32.068520133Z",
+        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2s1clZXTlJhR0ZTTjNkR09EaEZiRXQzYjB0cGNVRRAB!2m1!1s0x31c80d00696be0d3:0xa40753d1a6062efb"
+      },
+      {
+        "name": "nurdiyana nurdin",
+        "profile": "https://www.google.com/maps/contrib/103875755513442938113/reviews",
+        "photo": "https://lh3.googleusercontent.com/a/ACg8ocJN7ezghn5DWFu_ohzba3JQnXkiWe0MNhTUXSTjrPJrizAy6Q=s128-c0x00000000-cc-rp-mo",
+        "rating": 5,
+        "text": "⭐⭐⭐⭐⭐\n\nSangat berpuas hati dengan layanan dan servis yang diberikan. Doktor dan semua staf sangat mesra, baik hati serta profesional. Mereka melayan anak saya dengan penuh kesabaran dan memberikan penerangan yang jelas.\n\nKlinik juga bersih, selesa dan teratur. Memang sangat recommended kepada ibu bapa yang mencari klinik terbaik untuk anak-anak.\n\nTerima kasih atas layanan yang sangat baik! ❤️",
+        "time": "2026-11-25T01:56:21.288574052Z",
+        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2xoWGVtaG5Va2QxTkVJNE1GaGtPREZ4V2pkbVVWRRAB!2m1!1s0x31c80d00696be0d3:0xa40753d1a6062efb"
+      }
+    ]
   }
 }
