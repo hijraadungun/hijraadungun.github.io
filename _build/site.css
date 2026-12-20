@@ -470,8 +470,21 @@ ul{margin:0;padding:0;list-style:none}
 @media(max-width:600px){.so-list{grid-auto-columns:72%}}
 .so-card{scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);color:var(--body);transition:transform .2s ease,box-shadow .2s ease}
 .so-card:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,23,228,.5)}
-.so-img{display:block;aspect-ratio:4/5;background:var(--navy)}
+.so-img{position:relative;display:block;aspect-ratio:4/5;background:var(--navy);overflow:hidden}
 .so-img img{width:100%;height:100%;object-fit:cover;display:block}
+.so-badge{position:absolute;left:10px;top:10px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(13,0,76,.72);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;backdrop-filter:blur(4px)}
+.so-badge .ic{width:13px;height:13px}
+/* reels feel: silent previews fade in over the cover; photos drift slowly while on screen */
+.reel-prev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;pointer-events:none}
+.playing>.reel-prev{opacity:1}
+@keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-3%)}}
+.so-img.live:not(.playing) img{animation:drift 9s ease-in-out infinite alternate}
+.vid-play.live:not(.playing) img{animation:drift 9s ease-in-out infinite alternate}
+.vid-play .reel-snd{position:absolute;left:50%;bottom:14px;z-index:1;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--navy);font-size:.72rem;font-weight:800;white-space:nowrap;opacity:0;transition:opacity .3s}
+.vid-play .reel-snd .ic{width:12px;height:12px;color:var(--red-hot)}
+.vid-play.playing .reel-snd{opacity:1}
+.vid-play.playing .vid-btn{opacity:0;transform:scale(.6)}
+.vid-btn{transition:transform .2s,opacity .3s}
 .so-body{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;border-top:4px solid var(--brand)}
 .so-meta{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--brand)}
 .so-meta .ic{width:15px;height:15px}

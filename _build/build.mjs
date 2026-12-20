@@ -275,8 +275,8 @@ const MON = [["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Ok
   ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]];
 const socDate = (iso, en) => { const d = new Date(new Date(iso).getTime() + 8 * 36e5); return `${d.getUTCDate()} ${MON[en ? 1 : 0][d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 const socCard = (p) => `<a class="so-card" href="${esc(p.url)}" target="_blank" rel="noopener">
-        <span class="so-img"><img src="${SOCIAL_IMG}${esc(p.image)}" width="480" height="600" loading="lazy" decoding="async" alt="" /></span>
-        <span class="so-body"><span class="so-meta">${ic(p.platform)}${SOC_NAME[p.platform]} · ${t(socDate(p.date), socDate(p.date, true))}</span><span class="so-text">${esc(p.text)}</span></span>
+        <span class="so-img"><img src="${SOCIAL_IMG}${esc(p.image)}" width="480" height="600" loading="lazy" decoding="async" alt="" />${p.video ? `<video class="reel-prev" data-src="${SOCIAL_IMG}${esc(p.video)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ""}<span class="so-badge">${ic(p.platform)}${SOC_NAME[p.platform]}</span></span>
+        <span class="so-body"><span class="so-meta">${t(socDate(p.date), socDate(p.date, true))}</span><span class="so-text">${esc(p.text)}</span></span>
       </a>`;
 
 const ICONS = {
@@ -319,10 +319,15 @@ const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden=
  *  in the video and plays it on tap, so nothing downloads until then. TikTok's
  *  own embed player only shows a "watch on TikTok" screen (tested 15 Dec 2026),
  *  so it is not used. `pre` = path to the site root. */
+/* Reels feel (owner, 20 Dec 2026: "move like reels"): a silent 6-second loop
+   (media/p-<id>.mp4, ~0.1 MB) plays by itself while the card is on screen;
+   tapping still plays the full video with sound. */
 const videoCard = ([id, ms, en], pre = "", n = 0) => `<figure class="vid rv" style="--d:${n % 4}">
         <a class="vid-play" href="${TIKTOK}/video/${id}" target="_blank" rel="noopener" data-v="${pre}media/v-${id}.mp4" aria-label="${esc(`Main video: ${ms}`)}">
           <img src="${pre}media/v-${id}.webp" width="360" height="640" loading="lazy" decoding="async" alt="${esc(ms)}" />
+          <video class="reel-prev" data-src="${pre}media/p-${id}.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="vid-btn" aria-hidden="true">${ic("play")}</span>
+          <span class="reel-snd" aria-hidden="true">${ic("play")}${t("Ketik untuk bunyi", "Tap for sound")}</span>
         </a>
         <figcaption>${t(ms, en)} <a class="vid-tt" href="${TIKTOK}/video/${id}" target="_blank" rel="noopener">${ic("tiktok")}TikTok</a></figcaption>
       </figure>`;
@@ -851,15 +856,53 @@ const JS = `
       var a=grEl('a','so-card'); a.href=p.url; a.target='_blank'; a.rel='noopener';
       var fig=grEl('span','so-img'), img=grEl('img'); img.src='${SOCIAL_IMG}'+encodeURIComponent(p.image); img.alt=''; img.loading='lazy'; img.width=480; img.height=600;
       fig.appendChild(img);
+      if(p.video){ var v=grEl('video','reel-prev'); v.setAttribute('data-src','${SOCIAL_IMG}'+encodeURIComponent(p.video)); v.muted=true; v.loop=true; v.playsInline=true; v.preload='none';
+        v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true'); v.tabIndex=-1; fig.appendChild(v); }
+      var badge=grEl('span','so-badge'); badge.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-'+p.platform+'"/></svg>';
+      badge.appendChild(d.createTextNode(SON[p.platform])); fig.appendChild(badge);
       var dt=new Date(new Date(p.date).getTime()+288e5);
       var body=grEl('span','so-body'), meta=grEl('span','so-meta');
-      meta.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-'+p.platform+'"/></svg>';
-      meta.appendChild(d.createTextNode(SON[p.platform]+' · '+dt.getUTCDate()+' '+MON[en?1:0][dt.getUTCMonth()]+' '+dt.getUTCFullYear()));
+      meta.appendChild(d.createTextNode(dt.getUTCDate()+' '+MON[en?1:0][dt.getUTCMonth()]+' '+dt.getUTCFullYear()));
       body.appendChild(meta); body.appendChild(grEl('span','so-text',p.text));
       a.appendChild(fig); a.appendChild(body); soList.appendChild(a);
     });
     var sec=d.getElementById('terkini'); if(sec) sec.hidden=!soList.children.length;
+    reelWatch(soList);
   }
+
+  // Reels feel: silent previews play by themselves while on screen, photos drift
+  // slowly, and each row slides on to the next card every few seconds until the
+  // visitor touches it. Off for "reduce motion" and data-saver visitors.
+  var calm=(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
+  var reelIO=(!calm && 'IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var card=e.target, v=card.querySelector('video.reel-prev');
+      card.classList.toggle('live', e.isIntersecting);
+      if(!v) return;
+      if(e.isIntersecting){
+        if(!v.src){ v.src=v.getAttribute('data-src'); v.addEventListener('playing', function(){ card.classList.add('playing'); }); }
+        var p=v.play(); if(p&&p.catch) p.catch(function(){});
+      } else v.pause();
+    });
+  }, {threshold:.55}) : null;
+  function reelWatch(list){
+    if(!reelIO||!list) return;
+    [].forEach.call(list.querySelectorAll('.so-img,.vid-play'), function(c){ reelIO.observe(c); });
+    if(list._slide) return;
+    var held=0, seen=false;
+    function hold(){ held=Date.now(); }
+    ['pointerdown','touchstart','wheel','mouseenter','focusin'].forEach(function(ev){ list.addEventListener(ev, hold, {passive:true}); });
+    new IntersectionObserver(function(es){ seen=es[0].isIntersecting; }, {threshold:.4}).observe(list);
+    list._slide=setInterval(function(){
+      if(!seen || d.hidden || Date.now()-held<8000 || list.scrollWidth<=list.clientWidth+4) return;
+      var first=list.firstElementChild; if(!first) return;
+      var step=first.getBoundingClientRect().width+parseFloat(getComputedStyle(list).columnGap||16);
+      if(list.scrollLeft+list.clientWidth>=list.scrollWidth-8) list.scrollTo({left:0, behavior:'smooth'});
+      else list.scrollBy({left:step, behavior:'smooth'});
+    }, 3500);
+  }
+  reelWatch(soList);
+  [].forEach.call(d.querySelectorAll('.vid-grid'), reelWatch);
   if(clinic && soList && window.fetch){
     fetch('${SOCIAL_URL}?h='+Math.floor(Date.now()/36e5)).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){ if(j && j.posts){ so=j.posts.filter(function(p){ return (p.sites||[]).indexOf(clinic)>=0; }).slice(0,8); soRender(); } }).catch(function(){});
@@ -888,6 +931,7 @@ const JS = `
     if(window.gtag) gtag('event','video_play',{video:img.alt});
   });
   d.addEventListener('play', function(e){
+    if(e.target.classList && e.target.classList.contains('reel-prev')) return; // silent previews never stop the others
     [].forEach.call(d.querySelectorAll('.vid video'), function(o){ if(o!==e.target) o.pause(); });
   }, true);
 

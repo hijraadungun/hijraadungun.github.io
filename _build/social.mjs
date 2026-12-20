@@ -8,7 +8,8 @@
    no Paka upload needed. Images live in ./social as small webp files.
 
    node _build/social.mjs add --id tt-123 --platform tiktok --url <post> --date <ISO>
-        --text "<caption>" --image <https url or file> --sites dungun,paka [--jpg out.jpg]
+        --text "<caption>" --image <https url or file> --sites dungun,paka [--jpg out.jpg] [--video clip.mp4]
+   node _build/social.mjs clip <id> <video file>     (8 s silent preview, plays like a reel)
    node _build/social.mjs remove <id>
    node _build/social.mjs list
    (--jpg also writes a 1080x1350 JPEG for a Google Business Profile post.) */
@@ -32,9 +33,17 @@ function save(j) {
   j.posts = j.posts.slice(0, KEEP);
   j.updated = new Date().toISOString();
   writeFileSync(FILE, JSON.stringify(j, null, 2) + "\n");
-  // drop images no post uses any more
-  const used = new Set(j.posts.map((p) => p.image));
-  if (existsSync(DIR)) for (const f of readdirSync(DIR)) if (f.endsWith(".webp") && !used.has(f)) unlinkSync(join(DIR, f));
+  // drop images and preview clips no post uses any more
+  const used = new Set(j.posts.flatMap((p) => [p.image, p.video].filter(Boolean)));
+  if (existsSync(DIR)) for (const f of readdirSync(DIR)) if (/\.(webp|mp4)$/.test(f) && !used.has(f)) unlinkSync(join(DIR, f));
+}
+
+/** 8-second silent 480x600 preview clip (~0.3-0.6 MB) that plays like a reel on the sites. */
+function makeClip(src, id) {
+  const video = `${id}.mp4`;
+  ff(["-i", src, "-t", "8", "-an", "-vf", "scale=480:600:force_original_aspect_ratio=increase,crop=480:600,fps=24",
+    "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", "-pix_fmt", "yuv420p", "-movflags", "+faststart", join(DIR, video)]);
+  return video;
 }
 
 /** Caption as shown on the site: no hashtag block, single spaces, max ~400 chars. */
@@ -59,6 +68,13 @@ const ff = (args) => execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error
 const [cmd, ...rest] = process.argv.slice(2);
 if (cmd === "list") {
   for (const p of load().posts) console.log(`${p.date.slice(0, 10)}  ${p.id}  [${p.sites}]  ${p.text.slice(0, 70).replace(/\n/g, " ")}`);
+} else if (cmd === "clip") {
+  // add a preview clip to a post that is already on the sites: social.mjs clip <id> <video file>
+  const j = load(), p = j.posts.find((x) => x.id === rest[0]);
+  if (!p || !rest[1]) throw new Error("usage: clip <id> <video file>");
+  p.video = makeClip(rest[1], p.id);
+  save(j);
+  console.log(`clip added to ${p.id}`);
 } else if (cmd === "remove") {
   const j = load();
   j.posts = j.posts.filter((p) => p.id !== rest[0]);
@@ -67,7 +83,7 @@ if (cmd === "list") {
 } else if (cmd === "add") {
   const { values: v } = parseArgs({ args: rest, options: {
     id: { type: "string" }, platform: { type: "string" }, url: { type: "string" }, date: { type: "string" },
-    text: { type: "string" }, image: { type: "string" }, sites: { type: "string" }, jpg: { type: "string" } } });
+    text: { type: "string" }, image: { type: "string" }, sites: { type: "string" }, jpg: { type: "string" }, video: { type: "string" } } });
   const id = String(v.id || "");
   if (!/^[a-z]{2}-[A-Za-z0-9_-]{4,80}$/.test(id)) throw new Error("--id like tt-7720207679481941256 / ig-DhJyAh5BFfP / fb-<post id>");
   if (!PLATFORMS.includes(v.platform)) throw new Error(`--platform: ${PLATFORMS}`);
@@ -89,7 +105,9 @@ if (cmd === "list") {
     if (v.jpg) ff(["-i", src, "-vf", "scale=1080:1350:force_original_aspect_ratio=increase,crop=1080:1350", "-frames:v", "1", "-q:v", "3", v.jpg]);
     const j = load();
     j.posts = j.posts.filter((p) => p.id !== id && p.url !== v.url);
-    j.posts.push({ id, platform: v.platform, url: v.url, date: date.toISOString(), text: clean(v.text), image, sites });
+    let video;
+    if (v.video) try { video = makeClip(v.video, id); } catch (e) { console.warn(`no preview clip: ${e.message}`); }
+    j.posts.push({ id, platform: v.platform, url: v.url, date: date.toISOString(), text: clean(v.text), image, ...(video ? { video } : {}), sites });
     save(j);
     console.log(`added ${id} -> ${sites.join(", ")}`);
   } finally {

@@ -511,8 +511,21 @@ ul{margin:0;padding:0;list-style:none}
 @media(max-width:600px){.so-list{grid-auto-columns:72%}}
 .so-card{scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);color:var(--body);transition:transform .2s ease,box-shadow .2s ease}
 .so-card:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,23,228,.5)}
-.so-img{display:block;aspect-ratio:4/5;background:var(--navy)}
+.so-img{position:relative;display:block;aspect-ratio:4/5;background:var(--navy);overflow:hidden}
 .so-img img{width:100%;height:100%;object-fit:cover;display:block}
+.so-badge{position:absolute;left:10px;top:10px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:rgba(13,0,76,.72);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;backdrop-filter:blur(4px)}
+.so-badge .ic{width:13px;height:13px}
+/* reels feel: silent previews fade in over the cover; photos drift slowly while on screen */
+.reel-prev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s;pointer-events:none}
+.playing>.reel-prev{opacity:1}
+@keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-3%)}}
+.so-img.live:not(.playing) img{animation:drift 9s ease-in-out infinite alternate}
+.vid-play.live:not(.playing) img{animation:drift 9s ease-in-out infinite alternate}
+.vid-play .reel-snd{position:absolute;left:50%;bottom:14px;z-index:1;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--navy);font-size:.72rem;font-weight:800;white-space:nowrap;opacity:0;transition:opacity .3s}
+.vid-play .reel-snd .ic{width:12px;height:12px;color:var(--red-hot)}
+.vid-play.playing .reel-snd{opacity:1}
+.vid-play.playing .vid-btn{opacity:0;transform:scale(.6)}
+.vid-btn{transition:transform .2s,opacity .3s}
 .so-body{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;border-top:4px solid var(--brand)}
 .so-meta{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--brand)}
 .so-meta .ic{width:15px;height:15px}
@@ -676,21 +689,27 @@ ul{margin:0;padding:0;list-style:none}
       <figure class="vid rv" style="--d:0">
         <a class="vid-play" href="https://www.tiktok.com/@klinikhijraadungun/video/7704252907083943189" target="_blank" rel="noopener" data-v="../media/v-7704252907083943189.mp4" aria-label="Main video: Doktor terangkan prosedur buang cyst">
           <img src="../media/v-7704252907083943189.webp" width="360" height="640" loading="lazy" decoding="async" alt="Doktor terangkan prosedur buang cyst" />
+          <video class="reel-prev" data-src="../media/p-7704252907083943189.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="vid-btn" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+          <span class="reel-snd" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span data-en="Tap for sound">Ketik untuk bunyi</span></span>
         </a>
         <figcaption><span data-en="A doctor explains cyst removal">Doktor terangkan prosedur buang cyst</span> <a class="vid-tt" href="https://www.tiktok.com/@klinikhijraadungun/video/7704252907083943189" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></figcaption>
       </figure>
       <figure class="vid rv" style="--d:1">
         <a class="vid-play" href="https://www.tiktok.com/@klinikhijraadungun/video/7685586820255599879" target="_blank" rel="noopener" data-v="../media/v-7685586820255599879.mp4" aria-label="Main video: Rawatan kuku masuk isi">
           <img src="../media/v-7685586820255599879.webp" width="360" height="640" loading="lazy" decoding="async" alt="Rawatan kuku masuk isi" />
+          <video class="reel-prev" data-src="../media/p-7685586820255599879.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="vid-btn" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+          <span class="reel-snd" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span data-en="Tap for sound">Ketik untuk bunyi</span></span>
         </a>
         <figcaption><span data-en="Ingrown toenail treatment">Rawatan kuku masuk isi</span> <a class="vid-tt" href="https://www.tiktok.com/@klinikhijraadungun/video/7685586820255599879" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></figcaption>
       </figure>
       <figure class="vid rv" style="--d:2">
         <a class="vid-play" href="https://www.tiktok.com/@klinikhijraadungun/video/7678274940574960904" target="_blank" rel="noopener" data-v="../media/v-7678274940574960904.mp4" aria-label="Main video: Keluarkan Implanon dengan selamat">
           <img src="../media/v-7678274940574960904.webp" width="360" height="640" loading="lazy" decoding="async" alt="Keluarkan Implanon dengan selamat" />
+          <video class="reel-prev" data-src="../media/p-7678274940574960904.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <span class="vid-btn" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span>
+          <span class="reel-snd" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span data-en="Tap for sound">Ketik untuk bunyi</span></span>
         </a>
         <figcaption><span data-en="Safe Implanon removal">Keluarkan Implanon dengan selamat</span> <a class="vid-tt" href="https://www.tiktok.com/@klinikhijraadungun/video/7678274940574960904" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a></figcaption>
       </figure>
@@ -895,15 +914,53 @@ ul{margin:0;padding:0;list-style:none}
       var a=grEl('a','so-card'); a.href=p.url; a.target='_blank'; a.rel='noopener';
       var fig=grEl('span','so-img'), img=grEl('img'); img.src='https://hijraadungun.github.io/social/'+encodeURIComponent(p.image); img.alt=''; img.loading='lazy'; img.width=480; img.height=600;
       fig.appendChild(img);
+      if(p.video){ var v=grEl('video','reel-prev'); v.setAttribute('data-src','https://hijraadungun.github.io/social/'+encodeURIComponent(p.video)); v.muted=true; v.loop=true; v.playsInline=true; v.preload='none';
+        v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true'); v.tabIndex=-1; fig.appendChild(v); }
+      var badge=grEl('span','so-badge'); badge.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-'+p.platform+'"/></svg>';
+      badge.appendChild(d.createTextNode(SON[p.platform])); fig.appendChild(badge);
       var dt=new Date(new Date(p.date).getTime()+288e5);
       var body=grEl('span','so-body'), meta=grEl('span','so-meta');
-      meta.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-'+p.platform+'"/></svg>';
-      meta.appendChild(d.createTextNode(SON[p.platform]+' · '+dt.getUTCDate()+' '+MON[en?1:0][dt.getUTCMonth()]+' '+dt.getUTCFullYear()));
+      meta.appendChild(d.createTextNode(dt.getUTCDate()+' '+MON[en?1:0][dt.getUTCMonth()]+' '+dt.getUTCFullYear()));
       body.appendChild(meta); body.appendChild(grEl('span','so-text',p.text));
       a.appendChild(fig); a.appendChild(body); soList.appendChild(a);
     });
     var sec=d.getElementById('terkini'); if(sec) sec.hidden=!soList.children.length;
+    reelWatch(soList);
   }
+
+  // Reels feel: silent previews play by themselves while on screen, photos drift
+  // slowly, and each row slides on to the next card every few seconds until the
+  // visitor touches it. Off for "reduce motion" and data-saver visitors.
+  var calm=(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData);
+  var reelIO=(!calm && 'IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var card=e.target, v=card.querySelector('video.reel-prev');
+      card.classList.toggle('live', e.isIntersecting);
+      if(!v) return;
+      if(e.isIntersecting){
+        if(!v.src){ v.src=v.getAttribute('data-src'); v.addEventListener('playing', function(){ card.classList.add('playing'); }); }
+        var p=v.play(); if(p&&p.catch) p.catch(function(){});
+      } else v.pause();
+    });
+  }, {threshold:.55}) : null;
+  function reelWatch(list){
+    if(!reelIO||!list) return;
+    [].forEach.call(list.querySelectorAll('.so-img,.vid-play'), function(c){ reelIO.observe(c); });
+    if(list._slide) return;
+    var held=0, seen=false;
+    function hold(){ held=Date.now(); }
+    ['pointerdown','touchstart','wheel','mouseenter','focusin'].forEach(function(ev){ list.addEventListener(ev, hold, {passive:true}); });
+    new IntersectionObserver(function(es){ seen=es[0].isIntersecting; }, {threshold:.4}).observe(list);
+    list._slide=setInterval(function(){
+      if(!seen || d.hidden || Date.now()-held<8000 || list.scrollWidth<=list.clientWidth+4) return;
+      var first=list.firstElementChild; if(!first) return;
+      var step=first.getBoundingClientRect().width+parseFloat(getComputedStyle(list).columnGap||16);
+      if(list.scrollLeft+list.clientWidth>=list.scrollWidth-8) list.scrollTo({left:0, behavior:'smooth'});
+      else list.scrollBy({left:step, behavior:'smooth'});
+    }, 3500);
+  }
+  reelWatch(soList);
+  [].forEach.call(d.querySelectorAll('.vid-grid'), reelWatch);
   if(clinic && soList && window.fetch){
     fetch('https://hijraadungun.github.io/social.json?h='+Math.floor(Date.now()/36e5)).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){ if(j && j.posts){ so=j.posts.filter(function(p){ return (p.sites||[]).indexOf(clinic)>=0; }).slice(0,8); soRender(); } }).catch(function(){});
@@ -932,6 +989,7 @@ ul{margin:0;padding:0;list-style:none}
     if(window.gtag) gtag('event','video_play',{video:img.alt});
   });
   d.addEventListener('play', function(e){
+    if(e.target.classList && e.target.classList.contains('reel-prev')) return; // silent previews never stop the others
     [].forEach.call(d.querySelectorAll('.vid video'), function(o){ if(o!==e.target) o.pause(); });
   }, true);
 
