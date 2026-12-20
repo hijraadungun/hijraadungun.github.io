@@ -518,11 +518,16 @@ ul{margin:0;padding:0;list-style:none}
 .plogo{display:inline-grid;place-items:center;height:62px;min-width:96px;padding:9px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;transition:transform .2s,box-shadow .2s,border-color .2s}
 .plogo img{height:42px;width:auto;max-width:130px;object-fit:contain}
 .plogo:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm);border-color:var(--brand-200)}
-.plogo-top{height:auto;min-width:150px;gap:8px;padding:16px 20px 12px;border:2px solid var(--brand);border-radius:18px;box-shadow:0 14px 28px -18px rgba(0,23,228,.55)}
-.plogo-top img{height:52px;max-width:170px}
-.plogo-top small{font-size:.78rem;font-weight:800;color:var(--brand);letter-spacing:.02em}
-@media(min-width:960px){.plogo-top{min-width:180px;padding:20px 26px 14px}.plogo-top img{height:62px;max-width:200px}}
-@media(max-width:480px){.plogo{min-width:0;height:50px;padding:8px 12px}.plogo img{height:28px;max-width:104px}.panel-top{display:grid;grid-template-columns:1fr 1fr;gap:10px}.plogo-top{min-width:0;width:100%;height:auto;padding:14px 10px 10px}.plogo-top img{height:44px;max-width:100%}}
+/* main panels (owner, 20 Dec 2026: AIA & PM Care bigger, all four symmetrical): equal tiles in
+   a grid, each logo fills the same frame so square/tall logos (AIA, PM Care) get as much room as
+   wide ones (TNB) */
+.panel-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:880px;margin-inline:auto}
+.plogo-top{width:100%;min-width:0;height:auto;grid-template-rows:96px auto;gap:10px;padding:18px 16px 14px;border:2px solid var(--brand);border-radius:18px;box-shadow:0 14px 28px -18px rgba(0,23,228,.55)}
+.plogo-top img{width:100%;height:100%;max-width:190px;object-fit:contain}
+.plogo-top small{font-size:.95rem;font-weight:800;color:var(--brand);letter-spacing:.02em}
+@media(min-width:960px){.plogo-top{grid-template-rows:110px auto;padding:22px 20px 16px}.plogo-top small{font-size:1.02rem}}
+@media(max-width:720px){.panel-top{grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-width:480px){.plogo{min-width:0;height:50px;padding:8px 12px}.plogo img{height:28px;max-width:104px}.plogo-top{height:auto;grid-template-rows:78px auto;padding:14px 10px 10px}.plogo-top img{height:100%;max-width:100%}.plogo-top small{font-size:.88rem}}
 .chip-hot{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:800}
 .chip-hot .ic{color:#fff}
 .chip-more{background:transparent;border-style:dashed;color:var(--muted)}
