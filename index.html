@@ -666,7 +666,9 @@ ul{margin:0;padding:0;list-style:none}
 .gr-score>b{font-family:var(--head);font-size:2.6rem;font-weight:800;line-height:1;color:var(--brand)}
 .gr-score>span{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:600;color:var(--body)}
 .gr-score [data-gr="count"]{font-weight:800;color:var(--navy)}
-.gr-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:30px}
+.gr-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:16px;margin-top:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.gr-card{scroll-snap-align:start}
+@media(max-width:600px){.gr-list{grid-auto-columns:84%}}
 .gr-list[hidden]{display:none}
 .gr-card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:20px;padding:18px 18px 16px;box-shadow:var(--shadow-sm)}
 .gr-who{display:flex;align-items:center;gap:11px}
@@ -1105,14 +1107,14 @@ ul{margin:0;padding:0;list-style:none}
         <span class="eyebrow" data-en="Google Reviews">Ulasan Google</span>
         <h2 class="h2" data-en="What our patients say">Kata pesakit kami</h2>
       </div>
-      <a class="gr-score" href="https://www.google.com/maps/place/?q=place_id:ChIJ39GNd7wPyDERXK_hbq4d2q0" data-gr="maps" target="_blank" rel="noopener">
+      <a class="gr-score" href="https://maps.google.com/?cid=12527357948506255196&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA" data-gr="maps" target="_blank" rel="noopener">
         <b><span data-gr="rating">4.9</span></b>
         <span><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><span><span data-gr="count">1,525</span> <span data-en="reviews on Google">ulasan di Google</span></span></span>
       </a>
     </div>
     <div class="gr-list" data-gr="list" hidden></div>
     <div class="gr-cta">
-      <a class="btn btn-line" href="https://www.google.com/maps/place/?q=place_id:ChIJ39GNd7wPyDERXK_hbq4d2q0" data-gr="maps" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span data-en="See all reviews">Lihat semua ulasan</span></a>
+      <a class="btn btn-line" href="https://maps.google.com/?cid=12527357948506255196&amp;g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA" data-gr="maps" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span data-en="See all reviews">Lihat semua ulasan</span></a>
       <a class="btn btn-brand" href="https://search.google.com/local/writereview?placeid=ChIJ39GNd7wPyDERXK_hbq4d2q0" data-gr="write" target="_blank" rel="noopener" hidden><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-en="Write a review">Tulis ulasan anda</span></a>
     </div>
   </div>
