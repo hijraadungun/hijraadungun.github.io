@@ -7,7 +7,8 @@
 // a separate repo, cloned beside this one). Change facts in SITES or the design
 // in page(), then rebuild; never hand-edit the generated index.html files.
 // The SEO part of each <head> (Search Console tag, meta, JSON-LD) lives in
-// head-dungun.html / head-paka.html and is inserted unchanged.
+// head-dungun.html / head-paka.html and is inserted unchanged, apart from the
+// {{RATING}} / {{COUNT}} / {{COUNT_RAW}} Google figures taken from ../reviews.json.
 // This folder starts with "_" so GitHub Pages (Jekyll) never publishes it.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -124,7 +125,7 @@ const SITES = {
     mapEmbed: "https://www.google.com/maps?q=Klinik+Hijraa+24+Jam+Dungun,+Jalan+Paka,+23000+Kuala+Dungun,+Terengganu&output=embed",
     address: ["2785 & 2786 Tingkat Bawah Batu, 48, Jalan Paka, 23000 Kuala Dungun, Terengganu",
       "2785 & 2786 Ground Floor Batu, 48, Jalan Paka, 23000 Kuala Dungun, Terengganu"],
-    reviews: "1,400+",
+    key: "dungun", // its entry in reviews.json (Google rating/reviews, synced daily)
     since: ["Sejak 5 Mei 2022", "Since 5 May 2022"],
     group: ["Cawangan ke-4 Hijraa Group", "Hijraa Group's 4th branch"],
     root: ["Menjaga keluarga Dungun sejak 2022", "Caring for Dungun families since 2022"],
@@ -191,7 +192,7 @@ const SITES = {
     mapEmbed: "https://www.google.com/maps?q=Klinik%20Hijraa%2024%20Jam%20Paka%2C%20Jalan%20Santong%2C%2023100%20Paka%2C%20Terengganu&output=embed",
     address: ["PT 9209 & 9210, Tingkat Bawah & Atas, Taman Johan, Jalan Santong, 23100 Paka, Terengganu",
       "PT 9209 & 9210, Ground & First Floor, Taman Johan, Jalan Santong, 23100 Paka, Terengganu"],
-    reviews: "240+",
+    key: "paka",
     since: ["Dibuka 5 Januari 2025", "Opened 5 January 2025"],
     group: ["Rangkaian Hijraa Group", "Part of Hijraa Group"],
     root: ["Menjaga keluarga Paka sejak 2025", "Caring for Paka families since 2025"],
@@ -253,6 +254,14 @@ const t = (ms, en, tag = "span", attrs = "") => `<${tag}${attrs ? " " + attrs : 
 /** Same, for strings that carry markup (<b>, <em>). */
 const th = (ms, en, tag = "span", attrs = "") => `<${tag}${attrs ? " " + attrs : ""} data-en-html="${esc(en)}">${ms}</${tag}>`;
 const ic = (id, cls = "ic") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+/* Google rating and review count. reviews.json is refreshed daily from Google
+   (_build/reviews.mjs, GitHub Action) and read again by every visitor's browser,
+   so the figures baked in here are only the starting point. */
+const REVIEWS_URL = process.env.REVIEWS_URL || "https://hijraadungun.github.io/reviews.json"; // override only for local previews
+const GR = JSON.parse(readFileSync(join(HERE, "..", "reviews.json"), "utf8"));
+const grRating = (s) => `<span data-gr="rating">${GR[s.key].rating.toFixed(1)}</span>`;
+const grCount = (s) => `<span data-gr="count">${GR[s.key].count.toLocaleString("en-US")}</span>`;
 
 const ICONS = {
   phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
@@ -321,7 +330,10 @@ const WAVE = (cls) => `<svg class="wave ${cls}" viewBox="0 0 1440 70" preserveAs
 /* ─────────────────────────────── the page ─────────────────────────────── */
 
 function page(s) {
-  const head = readFileSync(join(HERE, s.head), "utf8").trim();
+  const g = GR[s.key];
+  const head = readFileSync(join(HERE, s.head), "utf8").trim()
+    .replaceAll("{{RATING}}", g.rating.toFixed(1)).replaceAll("{{COUNT}}", g.count.toLocaleString("en-US"))
+    .replaceAll("{{COUNT_RAW}}", String(g.count));
   const SERVICES = [
     ["siren", "Rawatan Kecemasan", "Emergency Care", "Penjagaan kecemasan & am 24 jam", "24-hour emergency & general care", "red"],
     ["scan", "X-Ray & Ultrasound", "X-Ray & Ultrasound", "Pengimejan diagnostik di tempat", "On-site diagnostic imaging"],
@@ -341,7 +353,7 @@ function page(s) {
   const year = new Date().getFullYear();
 
   return `<!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" data-clinic="${s.key}">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -405,7 +417,7 @@ ${sprite}
         <a class="btn btn-line btn-lg" href="tel:${s.tel}">${ic("phone")}${s.phone}</a>
       </div>
       <ul class="proof">
-        <li><span class="stars" aria-hidden="true">${ic("star").repeat(5)}</span>${th(`<b>4.9</b> · ${s.reviews} ulasan Google`, `<b>4.9</b> · ${s.reviews} Google reviews`)}</li>
+        <li><span class="stars" aria-hidden="true">${ic("star").repeat(5)}</span><a class="gr-link" href="#ulasan"><b>${grRating(s)}</b> · ${grCount(s)} ${t("ulasan Google", "Google reviews")}</a></li>
         <li>${ic("shield")}${t(`Panel ${s.topPanels.join(", ")}`, `${s.topPanels.join(", ")} panels`)}</li>
         <li>${ic("badge")}${t("7 doktor berdaftar MMC", "7 MMC-registered doctors")}</li>
       </ul>
@@ -415,7 +427,7 @@ ${sprite}
       <figure class="arch">${s.heroImgs.map(([f, alt], n) => n === 0
         ? `<img class="on" src="media/${f}" width="576" height="690" fetchpriority="high" decoding="async" alt="${esc(alt)}" />`
         : `<img src="media/${f}" width="576" height="690" decoding="async" alt="${esc(alt)}" />`).join("")}</figure>
-      <span class="float-badge fb-1">${ic("star")}<b>4.9</b> · ${s.reviews} Google</span>
+      <span class="float-badge fb-1">${ic("star")}<b>${grRating(s)}</b> · ${grCount(s)} Google</span>
       <span class="float-badge fb-2">${ic("users")}${t(s.stamp[0], s.stamp[1])}</span>
     </div>
   </div>
@@ -426,7 +438,7 @@ ${sprite}
 <div class="wrap stats" aria-label="Ringkasan">
   <div class="stats-card">
     <div class="stat"><b>24/7</b>${t("Buka setiap hari, termasuk cuti umum", "Open every day, including public holidays")}</div>
-    <div class="stat"><b>4.9<small>★</small></b>${t(`${s.reviews} ulasan Google`, `${s.reviews} Google reviews`)}</div>
+    <div class="stat"><b>${grRating(s)}<small>★</small></b>${grCount(s)} ${t("ulasan Google", "Google reviews")}</div>
     <div class="stat"><b>30+</b>${t("Panel insurans & korporat", "Insurance & corporate panels")}</div>
     <div class="stat"><b>7</b>${t("Doktor berdaftar MMC", "MMC-registered doctors")}</div>
   </div>
@@ -554,6 +566,27 @@ ${sprite}
         ${t("& banyak lagi…", "& many more…", "span", 'class="chip chip-more"')}
       </div>
       <p class="panel-note">${ic("card")}${t("Tunjukkan kad panel anda semasa pendaftaran.", "Show your panel card at registration.")}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GOOGLE REVIEWS: figures and cards come live from reviews.json (synced daily from Google) ═══ -->
+<section class="sec" id="ulasan">
+  <div class="wrap">
+    <div class="gr-head">
+      <div class="sec-head">
+        ${t("Ulasan Google", "Google Reviews", "span", 'class="eyebrow"')}
+        ${t("Kata pesakit kami", "What our patients say", "h2", 'class="h2"')}
+      </div>
+      <a class="gr-score" href="${esc(GR[s.key].maps)}" data-gr="maps" target="_blank" rel="noopener">
+        <b>${grRating(s)}</b>
+        <span><span class="stars" aria-hidden="true">${ic("star").repeat(5)}</span><span>${grCount(s)} ${t("ulasan di Google", "reviews on Google")}</span></span>
+      </a>
+    </div>
+    <div class="gr-list" data-gr="list" hidden></div>
+    <div class="gr-cta">
+      <a class="btn btn-line" href="${esc(GR[s.key].maps)}" data-gr="maps" target="_blank" rel="noopener">${ic("star")}${t("Lihat semua ulasan", "See all reviews")}</a>
+      <a class="btn btn-brand" href="https://search.google.com/local/writereview?placeid=${GR[s.key].placeId}" data-gr="write" target="_blank" rel="noopener" hidden>${ic("chat")}${t("Tulis ulasan anda", "Write a review")}</a>
     </div>
   </div>
 </section>
@@ -730,6 +763,50 @@ const JS = `
   }
   langBtns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
   try{ if(localStorage.getItem('hij-lang')==='en') setLang('en'); }catch(e){}
+
+  // Google rating, review count and latest reviews, read fresh on every visit
+  // from reviews.json (a daily job keeps it in step with Google). The figures
+  // already in the page are the fallback if this file can't be reached.
+  var clinic=root.getAttribute('data-clinic'), gr=null;
+  function grAgo(iso){
+    var en=root.lang==='en', days=(Date.now()-new Date(iso).getTime())/864e5, u;
+    if(!(days>=0)) return '';
+    if(days<1) return en?'today':'hari ini';
+    u= days<7?[Math.floor(days),'hari','day']: days<30?[Math.floor(days/7),'minggu','week']: days<365?[Math.floor(days/30),'bulan','month']:[Math.floor(days/365),'tahun','year'];
+    return en ? u[0]+' '+u[2]+(u[0]>1?'s':'')+' ago' : u[0]+' '+u[1]+' lalu';
+  }
+  function grEl(tag,cls,txt){ var e=d.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function grAll(sel,fn){ [].forEach.call(d.querySelectorAll(sel),fn); }
+  function grRender(){
+    if(!gr) return;
+    grAll('[data-gr="rating"]',function(e){ e.textContent=Number(gr.rating).toFixed(1); });
+    grAll('[data-gr="count"]',function(e){ e.textContent=Number(gr.count).toLocaleString('en-US'); });
+    grAll('[data-gr="maps"]',function(e){ if(gr.maps) e.href=gr.maps; });
+    var w=d.querySelector('[data-gr="write"]');
+    if(w) w.hidden=!!(gr.writeFrom && Date.now()<new Date(gr.writeFrom).getTime());
+    var list=d.querySelector('[data-gr="list"]'); if(!list) return;
+    var en=root.lang==='en';
+    var rs=(gr.reviews||[]).filter(function(r){ return r.rating>=4 && r.text; }).slice(0,6);
+    list.textContent='';
+    rs.forEach(function(r){
+      var card=grEl('article','gr-card'), who=grEl('div','gr-who'), av;
+      if(r.photo){ av=grEl('img','gr-av'); av.src=r.photo; av.alt=''; av.loading='lazy'; av.referrerPolicy='no-referrer'; av.width=40; av.height=40; }
+      else av=grEl('span','gr-av',(r.name||'?').charAt(0).toUpperCase());
+      var nm=grEl('span','gr-nm'); nm.appendChild(grEl('b',null,r.name)); nm.appendChild(grEl('small',null,grAgo(r.time)));
+      who.appendChild(av); who.appendChild(nm);
+      var st=grEl('span','stars gr-stars'); st.innerHTML=new Array(Math.round(r.rating)+1).join('${ic("star")}');
+      st.setAttribute('aria-label', r.rating+(en?' out of 5 stars':' daripada 5 bintang'));
+      card.appendChild(who); card.appendChild(st); card.appendChild(grEl('p','gr-text',r.text));
+      if(r.link){ var a=grEl('a','gr-more',en?'Read on Google':'Baca di Google'); a.href=r.link; a.target='_blank'; a.rel='noopener'; card.appendChild(a); }
+      list.appendChild(card);
+    });
+    list.hidden=!rs.length;
+  }
+  if(clinic && window.fetch){
+    fetch('${REVIEWS_URL}?h='+Math.floor(Date.now()/36e5)).then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ if(j && j[clinic] && j[clinic].count>0){ gr=j[clinic]; grRender(); } }).catch(function(){});
+    langBtns.forEach(function(b){ b.addEventListener('click', grRender); });
+  }
 
   // hero photos fade from one to the next (still for people who turn motion off)
   var slides=[].slice.call(d.querySelectorAll('.arch img'));
@@ -973,7 +1050,7 @@ function servicePage(s, p) {
     ],
   };
   return `<!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" data-clinic="${s.key}">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -1050,7 +1127,7 @@ ${sprite}
       <a class="btn btn-line btn-lg" href="tel:${s.tel}">${ic("phone")}${s.phone}</a>
     </div>
     <ul class="proof" style="margin-top:22px">
-      <li><span class="stars" aria-hidden="true">${ic("star").repeat(5)}</span>${th(`<b>4.9</b> · ${s.reviews} ulasan Google`, `<b>4.9</b> · ${s.reviews} Google reviews`)}</li>
+      <li><span class="stars" aria-hidden="true">${ic("star").repeat(5)}</span><a class="gr-link" href="${s.url}#ulasan"><b>${grRating(s)}</b> · ${grCount(s)} ${t("ulasan Google", "Google reviews")}</a></li>
       <li>${ic("badge")}${t("Doktor berdaftar MMC", "MMC-registered doctors")}</li>
       <li>${ic("clock")}${t("Buka 24 jam", "Open 24 hours")}</li>
     </ul>

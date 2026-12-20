@@ -1,0 +1,20 @@
+{
+  "updated": "2026-12-20T00:00:00.000Z",
+  "source": "manual",
+  "dungun": {
+    "placeId": "ChIJ39GNd7wPyDERXK_hbq4d2q0",
+    "rating": 4.9,
+    "count": 1525,
+    "maps": "https://www.google.com/maps/place/?q=place_id:ChIJ39GNd7wPyDERXK_hbq4d2q0",
+    "writeFrom": "2027-01-07",
+    "reviews": []
+  },
+  "paka": {
+    "placeId": "ChIJ0-BraQANyDER-y4GptFTB6Q",
+    "rating": 5,
+    "count": 465,
+    "maps": "https://www.google.com/maps/place/?q=place_id:ChIJ0-BraQANyDER-y4GptFTB6Q",
+    "writeFrom": "",
+    "reviews": []
+  }
+}

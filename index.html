@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" data-clinic="dungun">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -10,7 +10,7 @@
 
 <!-- ============ PRIMARY SEO META ============ -->
 <title>Klinik Hijraa 24 Jam Dungun | Klinik 24 Jam Dungun, Terengganu</title>
-<meta name="description" content="Klinik Hijraa 24 Jam Dungun — klinik perubatan 24 jam di Jalan Paka, Kuala Dungun, Terengganu. Rawatan kecemasan, X-Ray, ultrasound, khatan, house call, panel PM Care, TNB, HealthConnect & Etiqa. 4.9★ (1,400+ ulasan). Tel 013-9237548." />
+<meta name="description" content="Klinik Hijraa 24 Jam Dungun — klinik perubatan 24 jam di Jalan Paka, Kuala Dungun, Terengganu. Rawatan kecemasan, X-Ray, ultrasound, khatan, house call, panel PM Care, TNB, HealthConnect & Etiqa. 4.9★ (1,525 ulasan Google). Tel 013-9237548." />
 <meta name="keywords" content="klinik 24 jam Dungun, Klinik Hijraa Dungun, klinik Dungun Terengganu, klinik berhampiran, doctor Dungun, klinik panel PM Care Dungun, klinik panel TNB Dungun, klinik panel Etiqa Dungun, X-Ray Dungun, khatan Dungun, house call Dungun, 24 hour clinic Dungun" />
 <link rel="canonical" href="https://hijraadungun.github.io/" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -31,7 +31,7 @@
 <meta property="og:type" content="business.business" />
 <meta property="og:site_name" content="Hijraa Dungun" />
 <meta property="og:title" content="Klinik Hijraa 24 Jam Dungun — Klinik 24 Jam Terengganu" />
-<meta property="og:description" content="Klinik perubatan 24 jam di Kuala Dungun, Terengganu. 7 doktor, X-Ray, ultrasound, khatan, house call, panel insurans. 4.9★ (1,400+ ulasan)." />
+<meta property="og:description" content="Klinik perubatan 24 jam di Kuala Dungun, Terengganu. 7 doktor, X-Ray, ultrasound, khatan, house call, panel insurans. 4.9★ (1,525 ulasan Google)." />
 <meta property="og:url" content="https://hijraadungun.github.io/" />
 <meta property="og:locale" content="ms_MY" />
 <meta property="og:locale:alternate" content="en_US" />
@@ -41,7 +41,7 @@
 <meta property="og:image:alt" content="Klinik Hijraa 24 Jam Dungun" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Klinik Hijraa 24 Jam Dungun" />
-<meta name="twitter:description" content="Klinik perubatan 24 jam di Kuala Dungun, Terengganu. 4.9★ (1,400+ ulasan)." />
+<meta name="twitter:description" content="Klinik perubatan 24 jam di Kuala Dungun, Terengganu. 4.9★ (1,525 ulasan Google)." />
 <meta name="twitter:image" content="https://hijraadungun.github.io/og-image.jpg" />
 
 <!-- ============ STRUCTURED DATA (JSON-LD) ============ -->
@@ -134,7 +134,7 @@
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.9",
-        "reviewCount": "1431",
+        "reviewCount": "1525",
         "bestRating": "5"
       },
       "employee": [
@@ -656,6 +656,30 @@ ul{margin:0;padding:0;list-style:none}
 /* reveal on scroll (only when JavaScript runs; the page reads fine without it) */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 70ms)}
 .js .rv.in{opacity:1;transform:none}
+
+/* Google reviews (live from reviews.json) */
+.gr-link{color:inherit}
+.gr-link:hover b,.gr-link:hover [data-gr="count"]{color:var(--brand);text-decoration:underline}
+.gr-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 28px}
+.gr-score{display:inline-flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--brand);border-radius:20px;padding:12px 20px;box-shadow:0 14px 28px -18px rgba(0,23,228,.55);color:var(--navy);transition:transform .2s ease}
+.gr-score:hover{transform:translateY(-2px)}
+.gr-score>b{font-family:var(--head);font-size:2.6rem;font-weight:800;line-height:1;color:var(--brand)}
+.gr-score>span{display:flex;flex-direction:column;gap:4px;font-size:.86rem;font-weight:600;color:var(--body)}
+.gr-score [data-gr="count"]{font-weight:800;color:var(--navy)}
+.gr-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:30px}
+.gr-list[hidden]{display:none}
+.gr-card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:20px;padding:18px 18px 16px;box-shadow:var(--shadow-sm)}
+.gr-who{display:flex;align-items:center;gap:11px}
+.gr-av{width:40px;height:40px;border-radius:50%;flex:none;object-fit:cover;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
+.gr-nm{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.gr-nm b{color:var(--navy);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr-nm small{color:var(--muted);font-size:.78rem}
+.gr-text{margin:0;color:var(--body);font-size:.92rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.gr-more{margin-top:auto;font-size:.82rem;font-weight:700;color:var(--brand)}
+.gr-more:hover{text-decoration:underline}
+.gr-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.gr-cta [hidden]{display:none}
+@media(max-width:480px){.gr-score{width:100%;justify-content:center}.gr-cta .btn{flex:1 1 100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 
 .svc-hero{padding:34px 0 8px;background:linear-gradient(180deg,var(--brand-50),#fff)}
@@ -757,7 +781,7 @@ ul{margin:0;padding:0;list-style:none}
         <a class="btn btn-line btn-lg" href="tel:+60139237548"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>013-9237548</a>
       </div>
       <ul class="proof">
-        <li><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><span data-en-html="&lt;b&gt;4.9&lt;/b&gt; · 1,400+ Google reviews"><b>4.9</b> · 1,400+ ulasan Google</span></li>
+        <li><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><a class="gr-link" href="#ulasan"><b><span data-gr="rating">4.9</span></b> · <span data-gr="count">1,525</span> <span data-en="Google reviews">ulasan Google</span></a></li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span data-en="PM Care, TNB, HealthConnect, Etiqa panels">Panel PM Care, TNB, HealthConnect, Etiqa</span></li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-badge"/></svg><span data-en="7 MMC-registered doctors">7 doktor berdaftar MMC</span></li>
       </ul>
@@ -765,7 +789,7 @@ ul{margin:0;padding:0;list-style:none}
 
     <div class="hero-art">
       <figure class="arch"><img class="on" src="media/g-saringan.webp" width="576" height="690" fetchpriority="high" decoding="async" alt="Saringan kesihatan oleh pasukan Hijraa di Dungun" /><img src="media/g-vaksin.webp" width="576" height="690" decoding="async" alt="Program vaksinasi influenza di sekolah" /><img src="media/g-sunat.webp" width="576" height="690" decoding="async" alt="Ruang Jom Sunat di Klinik Hijraa" /><img src="media/g-osce.webp" width="576" height="690" decoding="async" alt="Latihan kompetensi staf Hijraa" /><img src="media/g-latihan.webp" width="576" height="690" decoding="async" alt="Doktor dan jururawat Hijraa berlatih bersama" /><img src="media/g-doktor.webp" width="576" height="690" decoding="async" alt="Pasukan Klinik Hijraa" /></figure>
-      <span class="float-badge fb-1"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><b>4.9</b> · 1,400+ Google</span>
+      <span class="float-badge fb-1"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><b><span data-gr="rating">4.9</span></b> · <span data-gr="count">1,525</span> Google</span>
       <span class="float-badge fb-2"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span data-en="With Dungun since 2022">Bersama Dungun sejak 2022</span></span>
     </div>
   </div>
@@ -776,7 +800,7 @@ ul{margin:0;padding:0;list-style:none}
 <div class="wrap stats" aria-label="Ringkasan">
   <div class="stats-card">
     <div class="stat"><b>24/7</b><span data-en="Open every day, including public holidays">Buka setiap hari, termasuk cuti umum</span></div>
-    <div class="stat"><b>4.9<small>★</small></b><span data-en="1,400+ Google reviews">1,400+ ulasan Google</span></div>
+    <div class="stat"><b><span data-gr="rating">4.9</span><small>★</small></b><span data-gr="count">1,525</span> <span data-en="Google reviews">ulasan Google</span></div>
     <div class="stat"><b>30+</b><span data-en="Insurance &amp; corporate panels">Panel insurans &amp; korporat</span></div>
     <div class="stat"><b>7</b><span data-en="MMC-registered doctors">Doktor berdaftar MMC</span></div>
   </div>
@@ -1073,6 +1097,27 @@ ul{margin:0;padding:0;list-style:none}
   </div>
 </section>
 
+<!-- ═══ GOOGLE REVIEWS: figures and cards come live from reviews.json (synced daily from Google) ═══ -->
+<section class="sec" id="ulasan">
+  <div class="wrap">
+    <div class="gr-head">
+      <div class="sec-head">
+        <span class="eyebrow" data-en="Google Reviews">Ulasan Google</span>
+        <h2 class="h2" data-en="What our patients say">Kata pesakit kami</h2>
+      </div>
+      <a class="gr-score" href="https://www.google.com/maps/place/?q=place_id:ChIJ39GNd7wPyDERXK_hbq4d2q0" data-gr="maps" target="_blank" rel="noopener">
+        <b><span data-gr="rating">4.9</span></b>
+        <span><span class="stars" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span><span><span data-gr="count">1,525</span> <span data-en="reviews on Google">ulasan di Google</span></span></span>
+      </a>
+    </div>
+    <div class="gr-list" data-gr="list" hidden></div>
+    <div class="gr-cta">
+      <a class="btn btn-line" href="https://www.google.com/maps/place/?q=place_id:ChIJ39GNd7wPyDERXK_hbq4d2q0" data-gr="maps" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span data-en="See all reviews">Lihat semua ulasan</span></a>
+      <a class="btn btn-brand" href="https://search.google.com/local/writereview?placeid=ChIJ39GNd7wPyDERXK_hbq4d2q0" data-gr="write" target="_blank" rel="noopener" hidden><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span data-en="Write a review">Tulis ulasan anda</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ FAQ ═══ -->
 <section class="sec" id="faq">
   <div class="wrap faq-grid">
@@ -1263,6 +1308,50 @@ ul{margin:0;padding:0;list-style:none}
   }
   langBtns.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); }); });
   try{ if(localStorage.getItem('hij-lang')==='en') setLang('en'); }catch(e){}
+
+  // Google rating, review count and latest reviews, read fresh on every visit
+  // from reviews.json (a daily job keeps it in step with Google). The figures
+  // already in the page are the fallback if this file can't be reached.
+  var clinic=root.getAttribute('data-clinic'), gr=null;
+  function grAgo(iso){
+    var en=root.lang==='en', days=(Date.now()-new Date(iso).getTime())/864e5, u;
+    if(!(days>=0)) return '';
+    if(days<1) return en?'today':'hari ini';
+    u= days<7?[Math.floor(days),'hari','day']: days<30?[Math.floor(days/7),'minggu','week']: days<365?[Math.floor(days/30),'bulan','month']:[Math.floor(days/365),'tahun','year'];
+    return en ? u[0]+' '+u[2]+(u[0]>1?'s':'')+' ago' : u[0]+' '+u[1]+' lalu';
+  }
+  function grEl(tag,cls,txt){ var e=d.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function grAll(sel,fn){ [].forEach.call(d.querySelectorAll(sel),fn); }
+  function grRender(){
+    if(!gr) return;
+    grAll('[data-gr="rating"]',function(e){ e.textContent=Number(gr.rating).toFixed(1); });
+    grAll('[data-gr="count"]',function(e){ e.textContent=Number(gr.count).toLocaleString('en-US'); });
+    grAll('[data-gr="maps"]',function(e){ if(gr.maps) e.href=gr.maps; });
+    var w=d.querySelector('[data-gr="write"]');
+    if(w) w.hidden=!!(gr.writeFrom && Date.now()<new Date(gr.writeFrom).getTime());
+    var list=d.querySelector('[data-gr="list"]'); if(!list) return;
+    var en=root.lang==='en';
+    var rs=(gr.reviews||[]).filter(function(r){ return r.rating>=4 && r.text; }).slice(0,6);
+    list.textContent='';
+    rs.forEach(function(r){
+      var card=grEl('article','gr-card'), who=grEl('div','gr-who'), av;
+      if(r.photo){ av=grEl('img','gr-av'); av.src=r.photo; av.alt=''; av.loading='lazy'; av.referrerPolicy='no-referrer'; av.width=40; av.height=40; }
+      else av=grEl('span','gr-av',(r.name||'?').charAt(0).toUpperCase());
+      var nm=grEl('span','gr-nm'); nm.appendChild(grEl('b',null,r.name)); nm.appendChild(grEl('small',null,grAgo(r.time)));
+      who.appendChild(av); who.appendChild(nm);
+      var st=grEl('span','stars gr-stars'); st.innerHTML=new Array(Math.round(r.rating)+1).join('<svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>');
+      st.setAttribute('aria-label', r.rating+(en?' out of 5 stars':' daripada 5 bintang'));
+      card.appendChild(who); card.appendChild(st); card.appendChild(grEl('p','gr-text',r.text));
+      if(r.link){ var a=grEl('a','gr-more',en?'Read on Google':'Baca di Google'); a.href=r.link; a.target='_blank'; a.rel='noopener'; card.appendChild(a); }
+      list.appendChild(card);
+    });
+    list.hidden=!rs.length;
+  }
+  if(clinic && window.fetch){
+    fetch('https://hijraadungun.github.io/reviews.json?h='+Math.floor(Date.now()/36e5)).then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ if(j && j[clinic] && j[clinic].count>0){ gr=j[clinic]; grRender(); } }).catch(function(){});
+    langBtns.forEach(function(b){ b.addEventListener('click', grRender); });
+  }
 
   // hero photos fade from one to the next (still for people who turn motion off)
   var slides=[].slice.call(d.querySelectorAll('.arch img'));

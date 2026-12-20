@@ -1,0 +1,36 @@
+# Keeps reviews.json (Google rating, review count, latest reviews for Dungun
+# and Paka) in step with Google. Both websites read that file on every visit.
+name: Sync Google reviews
+
+on:
+  schedule:
+    - cron: "15 22 * * *" # 06:15 Malaysia time, daily
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: google-reviews
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch from Google
+        env:
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+        run: node _build/reviews.mjs
+      - name: Save if changed
+        run: |
+          if git diff --quiet -- reviews.json; then echo "No change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reviews.json
+          git commit -m "Sync Google reviews"
+          git push
