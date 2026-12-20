@@ -263,6 +263,22 @@ const GR = JSON.parse(readFileSync(join(HERE, "..", "reviews.json"), "utf8"));
 const grRating = (s) => `<span data-gr="rating">${GR[s.key].rating.toFixed(1)}</span>`;
 const grCount = (s) => `<span data-gr="count">${GR[s.key].count.toLocaleString("en-US")}</span>`;
 
+/* "Terkini": the marketing team's newest Facebook / Instagram / TikTok posts.
+   A daily OpenBot routine adds them to ../social.json with _build/social.mjs;
+   every visitor's browser reads that file again (both sites, from this repo),
+   so the cards baked in here are only the starting point. */
+const SOCIAL_URL = process.env.SOCIAL_URL || "https://hijraadungun.github.io/social.json"; // override only for local previews
+const SOCIAL_IMG = SOCIAL_URL.replace(/social\.json$/, "social/");
+const SOC = existsSync(join(HERE, "..", "social.json")) ? JSON.parse(readFileSync(join(HERE, "..", "social.json"), "utf8")) : { posts: [] };
+const SOC_NAME = { tiktok: "TikTok", instagram: "Instagram", facebook: "Facebook" };
+const MON = [["Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ogo", "Sep", "Okt", "Nov", "Dis"],
+  ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]];
+const socDate = (iso, en) => { const d = new Date(new Date(iso).getTime() + 8 * 36e5); return `${d.getUTCDate()} ${MON[en ? 1 : 0][d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+const socCard = (p) => `<a class="so-card" href="${esc(p.url)}" target="_blank" rel="noopener">
+        <span class="so-img"><img src="${SOCIAL_IMG}${esc(p.image)}" width="480" height="600" loading="lazy" decoding="async" alt="" /></span>
+        <span class="so-body"><span class="so-meta">${ic(p.platform)}${SOC_NAME[p.platform]} · ${t(socDate(p.date), socDate(p.date, true))}</span><span class="so-text">${esc(p.text)}</span></span>
+      </a>`;
+
 const ICONS = {
   phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
   pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
@@ -513,6 +529,20 @@ ${sprite}
     <div class="follow rv">
       ${t("Ikuti aktiviti kami:", "Follow what we do:", "span", 'class="also-l"')}
       ${s.social.map(([i, label, url]) => `<a class="chip" href="${url}" target="_blank" rel="noopener">${ic(i)}${label}</a>`).join("\n      ")}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LATEST POSTS: live from social.json (the marketing team's Facebook / Instagram / TikTok) ═══ -->
+<section class="sec sec-soft" id="terkini"${SOC.posts.some((p) => p.sites.includes(s.key)) ? "" : " hidden"}>
+  <div class="wrap">
+    <div class="sec-head center rv">
+      ${t("Terkini", "Latest", "span", 'class="eyebrow"')}
+      ${th("Apa <em>baru</em> di Hijraa", "What's <em>new</em> at Hijraa", "h2", 'class="h2"')}
+      ${t("Hantaran terbaru kami di Facebook, Instagram dan TikTok.", "Our newest posts on Facebook, Instagram and TikTok.", "p", 'class="intro"')}
+    </div>
+    <div class="so-list" data-so="list">
+      ${SOC.posts.filter((p) => p.sites.includes(s.key)).slice(0, 8).map(socCard).join("\n      ")}
     </div>
   </div>
 </section>
@@ -806,6 +836,34 @@ const JS = `
     fetch('${REVIEWS_URL}?h='+Math.floor(Date.now()/36e5)).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){ if(j && j[clinic] && j[clinic].count>0){ gr=j[clinic]; grRender(); } }).catch(function(){});
     langBtns.forEach(function(b){ b.addEventListener('click', grRender); });
+  }
+
+  // "Terkini": the newest social posts, read fresh from social.json (a daily
+  // routine adds the marketing team's posts). Cards already in the page are the fallback.
+  var soList=d.querySelector('[data-so="list"]'), so=null;
+  var MON=[${JSON.stringify(MON[0])},${JSON.stringify(MON[1])}], SON=${JSON.stringify(SOC_NAME)};
+  function soRender(){
+    if(!so||!soList) return;
+    var en=root.lang==='en';
+    soList.textContent='';
+    so.forEach(function(p){
+      if(!SON[p.platform]) return;
+      var a=grEl('a','so-card'); a.href=p.url; a.target='_blank'; a.rel='noopener';
+      var fig=grEl('span','so-img'), img=grEl('img'); img.src='${SOCIAL_IMG}'+encodeURIComponent(p.image); img.alt=''; img.loading='lazy'; img.width=480; img.height=600;
+      fig.appendChild(img);
+      var dt=new Date(new Date(p.date).getTime()+288e5);
+      var body=grEl('span','so-body'), meta=grEl('span','so-meta');
+      meta.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-'+p.platform+'"/></svg>';
+      meta.appendChild(d.createTextNode(SON[p.platform]+' · '+dt.getUTCDate()+' '+MON[en?1:0][dt.getUTCMonth()]+' '+dt.getUTCFullYear()));
+      body.appendChild(meta); body.appendChild(grEl('span','so-text',p.text));
+      a.appendChild(fig); a.appendChild(body); soList.appendChild(a);
+    });
+    var sec=d.getElementById('terkini'); if(sec) sec.hidden=!soList.children.length;
+  }
+  if(clinic && soList && window.fetch){
+    fetch('${SOCIAL_URL}?h='+Math.floor(Date.now()/36e5)).then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ if(j && j.posts){ so=j.posts.filter(function(p){ return (p.sites||[]).indexOf(clinic)>=0; }).slice(0,8); soRender(); } }).catch(function(){});
+    langBtns.forEach(function(b){ b.addEventListener('click', soRender); });
   }
 
   // hero photos fade from one to the next (still for people who turn motion off)

@@ -505,6 +505,18 @@ ul{margin:0;padding:0;list-style:none}
 .gr-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .gr-cta [hidden]{display:none}
 @media(max-width:480px){.gr-score{width:100%;justify-content:center}.gr-cta .btn{flex:1 1 100%;justify-content:center}}
+/* Terkini: newest social posts, one swipeable row (live from social.json) */
+#terkini[hidden]{display:none}
+.so-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,250px);gap:16px;margin-top:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+@media(max-width:600px){.so-list{grid-auto-columns:72%}}
+.so-card{scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-sm);color:var(--body);transition:transform .2s ease,box-shadow .2s ease}
+.so-card:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,23,228,.5)}
+.so-img{display:block;aspect-ratio:4/5;background:var(--navy)}
+.so-img img{width:100%;height:100%;object-fit:cover;display:block}
+.so-body{display:flex;flex-direction:column;gap:6px;padding:12px 14px 14px;border-top:4px solid var(--brand)}
+.so-meta{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--brand)}
+.so-meta .ic{width:15px;height:15px}
+.so-text{font-size:.88rem;line-height:1.5;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 
 .svc-hero{padding:34px 0 8px;background:linear-gradient(180deg,var(--brand-50),#fff)}
@@ -868,6 +880,34 @@ ul{margin:0;padding:0;list-style:none}
     fetch('https://hijraadungun.github.io/reviews.json?h='+Math.floor(Date.now()/36e5)).then(function(r){ return r.ok?r.json():null; })
       .then(function(j){ if(j && j[clinic] && j[clinic].count>0){ gr=j[clinic]; grRender(); } }).catch(function(){});
     langBtns.forEach(function(b){ b.addEventListener('click', grRender); });
+  }
+
+  // "Terkini": the newest social posts, read fresh from social.json (a daily
+  // routine adds the marketing team's posts). Cards already in the page are the fallback.
+  var soList=d.querySelector('[data-so="list"]'), so=null;
+  var MON=[["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ogo","Sep","Okt","Nov","Dis"],["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]], SON={"tiktok":"TikTok","instagram":"Instagram","facebook":"Facebook"};
+  function soRender(){
+    if(!so||!soList) return;
+    var en=root.lang==='en';
+    soList.textContent='';
+    so.forEach(function(p){
+      if(!SON[p.platform]) return;
+      var a=grEl('a','so-card'); a.href=p.url; a.target='_blank'; a.rel='noopener';
+      var fig=grEl('span','so-img'), img=grEl('img'); img.src='https://hijraadungun.github.io/social/'+encodeURIComponent(p.image); img.alt=''; img.loading='lazy'; img.width=480; img.height=600;
+      fig.appendChild(img);
+      var dt=new Date(new Date(p.date).getTime()+288e5);
+      var body=grEl('span','so-body'), meta=grEl('span','so-meta');
+      meta.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-'+p.platform+'"/></svg>';
+      meta.appendChild(d.createTextNode(SON[p.platform]+' · '+dt.getUTCDate()+' '+MON[en?1:0][dt.getUTCMonth()]+' '+dt.getUTCFullYear()));
+      body.appendChild(meta); body.appendChild(grEl('span','so-text',p.text));
+      a.appendChild(fig); a.appendChild(body); soList.appendChild(a);
+    });
+    var sec=d.getElementById('terkini'); if(sec) sec.hidden=!soList.children.length;
+  }
+  if(clinic && soList && window.fetch){
+    fetch('https://hijraadungun.github.io/social.json?h='+Math.floor(Date.now()/36e5)).then(function(r){ return r.ok?r.json():null; })
+      .then(function(j){ if(j && j.posts){ so=j.posts.filter(function(p){ return (p.sites||[]).indexOf(clinic)>=0; }).slice(0,8); soRender(); } }).catch(function(){});
+    langBtns.forEach(function(b){ b.addEventListener('click', soRender); });
   }
 
   // hero photos fade from one to the next (still for people who turn motion off)
