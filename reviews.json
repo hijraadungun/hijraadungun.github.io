@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T03:20:34.362Z",
+  "updated": "2026-12-23T02:20:19.633Z",
   "source": "google-places",
   "dungun": {
     "placeId": "ChIJ39GNd7wPyDERXK_hbq4d2q0",
@@ -58,7 +58,7 @@
   "paka": {
     "placeId": "ChIJ0-BraQANyDER-y4GptFTB6Q",
     "rating": 5,
-    "count": 472,
+    "count": 473,
     "maps": "https://maps.google.com/?cid=11819507906955849467&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "writeFrom": "",
     "reviews": [
