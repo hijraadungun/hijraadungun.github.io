@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T02:38:10.953Z",
+  "updated": "2026-12-25T02:35:18.051Z",
   "source": "google-places",
   "dungun": {
     "placeId": "ChIJ39GNd7wPyDERXK_hbq4d2q0",
@@ -8,6 +8,15 @@
     "maps": "https://maps.google.com/?cid=12527357948506255196&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "writeFrom": "2027-01-07",
     "reviews": [
+      {
+        "name": "jjangjjangjin",
+        "profile": "https://www.google.com/maps/contrib/111391958550355376287/reviews",
+        "photo": "https://lh3.googleusercontent.com/a-/ALV-UjVonrvcGUy4P8-iKDsvQ2IphbBVIwfAFBdTMBghW0fWhKqvduo=s128-c0x00000000-cc-rp-mo",
+        "rating": 5,
+        "text": "Saya amat berpuas hati dengan layanan dan servis yang diberi. Semua doktor dan staff baik-baik dan sangat ramah. Klinik juga sangat bersih dan wangi.",
+        "time": "2026-12-16T13:15:12.022753966Z",
+        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2podFJVNXNXWFZsUjJOSVJYcExXbXh4ZDNKR2VXYxAB!2m1!1s0x31c80fbc778dd1df:0xadda1dae6ee1af5c"
+      },
       {
         "name": "Adilah Rosli",
         "profile": "https://www.google.com/maps/contrib/116618796897977603045/reviews",
@@ -43,22 +52,13 @@
         "text": "Pengalaman yang sangat baik di klinik ini. Doktor sangat professional, mesra dan mudah untuk berbincang. Staff pula sangat membantu dan layanan pun bagus. Klinik bersih, selesa dan proses pendaftaran juga mudah. Terima kasih atas servis yang terbaik!",
         "time": "2026-09-15T09:52:05.308490656Z",
         "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tsUWRreGZSR3BoYVZkaU4xZG9kSGRoVFMxMk9WRRAB!2m1!1s0x31c80fbc778dd1df:0xadda1dae6ee1af5c"
-      },
-      {
-        "name": "Zamrlmrn",
-        "profile": "https://www.google.com/maps/contrib/105900695199318588391/reviews",
-        "photo": "https://lh3.googleusercontent.com/a/ACg8ocKfN59D4QwZa69N2fT6-JWSeFGjdSMdMAwYyA7lI4E_ZQbo=s128-c0x00000000-cc-rp-mo",
-        "rating": 5,
-        "text": "Thankyouu klinik al hijraa. Environment klinik sangat selesa, staff baik and paling penting dr sangat friendly and selesa utk berurusan. Tadi baru je selesai masuk bilik doktor 1. Semua urusan sangat teratur and memudahkan. Semoge terus maju jaya utk klinik al hijraa!",
-        "time": "2026-09-13T07:51:31.408952972Z",
-        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT21wWlpFZHdhMlkwTkhFeVR6UkVWWFo1YVVOUU9GRRAB!2m1!1s0x31c80fbc778dd1df:0xadda1dae6ee1af5c"
       }
     ]
   },
   "paka": {
     "placeId": "ChIJ0-BraQANyDER-y4GptFTB6Q",
     "rating": 5,
-    "count": 476,
+    "count": 479,
     "maps": "https://maps.google.com/?cid=11819507906955849467&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "writeFrom": "",
     "reviews": [
