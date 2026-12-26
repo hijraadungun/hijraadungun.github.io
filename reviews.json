@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-25T02:35:18.051Z",
+  "updated": "2026-12-26T02:20:33.229Z",
   "source": "google-places",
   "dungun": {
     "placeId": "ChIJ39GNd7wPyDERXK_hbq4d2q0",
     "rating": 4.9,
-    "count": 1525,
+    "count": 1524,
     "maps": "https://maps.google.com/?cid=12527357948506255196&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "writeFrom": "2027-01-07",
     "reviews": [
@@ -58,19 +58,10 @@
   "paka": {
     "placeId": "ChIJ0-BraQANyDER-y4GptFTB6Q",
     "rating": 5,
-    "count": 479,
+    "count": 480,
     "maps": "https://maps.google.com/?cid=11819507906955849467&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "writeFrom": "",
     "reviews": [
-      {
-        "name": "aku saya",
-        "profile": "https://www.google.com/maps/contrib/116095980748283385656/reviews",
-        "photo": "https://lh3.googleusercontent.com/a/ACg8ocIK0UWDcnw9NgoZlorEts27-cZabgEXQ27JAWM9g4TAkikoD0kA=s128-c0x00000000-cc-rp-mo",
-        "rating": 5,
-        "text": "pelanggan setia hijraa dungun sbb servis laju, doctor dan staf yg friendly.. yg sakit duk kt sini lama2 pun takpe.. hehe",
-        "time": "2026-12-02T12:46:57.898556452Z",
-        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2s5Rk5HMVFUbEppZFU5RWJuaEhVRkZ0V1ZCWU5sRRAB!2m1!1s0x31c80d00696be0d3:0xa40753d1a6062efb"
-      },
       {
         "name": "Umi Zara",
         "profile": "https://www.google.com/maps/contrib/116004063284098252980/reviews",
@@ -97,6 +88,15 @@
         "text": "Sangat berpuas hati dengan layanan di Klinik Hijraa. Doktor dan staf semuanya sangat mesra, baik hati, sopan dan profesional. Doktor juga sangat teliti dalam pemeriksaan serta menerangkan dengan jelas, membuatkan saya rasa selesa dan tenang sepanjang rawatan. Suasana klinik pun bersih, kemas dan selesa. Terima kasih atas layanan yang sangat baik. Memang recommended dan pasti akan datang lagi 😘 Dah banyak kali repeat ya ..",
         "time": "2026-11-29T19:26:43.632866489Z",
         "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2s1dGN6VjNTMHhpTmxSaVp6WlJOMWhPYVhGR1VFRRAB!2m1!1s0x31c80d00696be0d3:0xa40753d1a6062efb"
+      },
+      {
+        "name": "Yanie Roslan",
+        "profile": "https://www.google.com/maps/contrib/111537738786284980156/reviews",
+        "photo": "https://lh3.googleusercontent.com/a/ACg8ocKs87WV2LKFuuGAVYGrxt3SESMkPlDlmWVCllWk8C_SSGAWBQ=s128-c0x00000000-cc-rp-mo",
+        "rating": 5,
+        "text": "“Servis sangat memuaskan. Doktor mesra, peramah dan menerangkan masalah kesihatan dengan jelas. Staf juga sangat membantu dan layanan sangat baik. Klinik bersih, selesa dan masa menunggu tidak terlalu lama. Sangat recommended!”",
+        "time": "2026-11-24T12:41:03.769058419Z",
+        "link": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT21sQ1kwZFhZVUpKZEd4dVRsbElRWEUwVVdOSU9WRRAB!2m1!1s0x31c80d00696be0d3:0xa40753d1a6062efb"
       },
       {
         "name": "Mohd Syazwan Adnan",
