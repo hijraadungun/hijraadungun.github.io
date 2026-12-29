@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-28T02:09:16.623Z",
+  "updated": "2026-12-29T04:13:19.622Z",
   "source": "google-places",
   "dungun": {
     "placeId": "ChIJ39GNd7wPyDERXK_hbq4d2q0",
     "rating": 4.9,
-    "count": 1525,
+    "count": 1524,
     "maps": "https://maps.google.com/?cid=12527357948506255196&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "writeFrom": "2027-01-07",
     "reviews": [
@@ -58,7 +58,7 @@
   "paka": {
     "placeId": "ChIJ0-BraQANyDER-y4GptFTB6Q",
     "rating": 5,
-    "count": 495,
+    "count": 501,
     "maps": "https://maps.google.com/?cid=11819507906955849467&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
     "writeFrom": "",
     "reviews": [
